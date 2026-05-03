@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC Circuit Analysis — Ultimate Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,300;9..144,700;9..144,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     COVER
+═══════════════════════════════════════════ -->
+<section class="cover" id="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">⚡ Ultimate Design System v2.0</div>
+    <h1 class="cover-title">AC Circuit<br><span>Analysis</span></h1>
+    <p class="cover-sub">Complete 4-Lecture visual learning system — formulas, mindmaps, flashcards, and examples from Chapters 9 → 11 → 10 → 14.</p>
+    <div class="cover-pills">
+      <span class="pill">Ch 9 · Sinusoidal SSA</span>
+      <span class="pill">Ch 10 · AC Power</span>
+      <span class="pill">Ch 11 · 3-Phase</span>
+      <span class="pill">Ch 14 · Filters</span>
+      <span class="pill">Mindmap</span>
+      <span class="pill">Flashcards</span>
+    </div>
+    <div class="cover-stats">
+      <div class="stat"><div class="stat-n">4</div><div class="stat-l">Lectures</div></div>
+      <div class="stat"><div class="stat-n">14</div><div class="stat-l">Topics</div></div>
+      <div class="stat"><div class="stat-n">80+</div><div class="stat-l">Formulas</div></div>
+      <div class="stat"><div class="stat-n">35+</div><div class="stat-l">Flashcards</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STICKY NAVIGATION
+═══════════════════════════════════════════ -->
+<nav class="nav" id="main-nav">
+  <div class="nav-brand">⚡ AC·DS</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#lecture-1">Lec 1 · Ch 9</a>
+    <a class="nav-link" href="#lecture-2">Lec 2 · Ch 10</a>
+    <a class="nav-link" href="#lecture-3">Lec 3 · Ch 11</a>
+    <a class="nav-link" href="#lecture-4">Lec 4 · Ch 14</a>
+    <a class="nav-link" href="#mindmap">Mindmap</a>
+    <a class="nav-link" href="#flashcards">Flashcards</a>
+    <a class="nav-link" href="#reference">Reference</a>
+    <a class="nav-link" href="#exam-tips">Exam Tips</a>
+    <a class="nav-link" href="#examples">Examples</a>
+    <a class="nav-link" href="#visuals">Visuals</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="formula-search" placeholder="Search formulas… ( / )">
+  </div>
+</nav>
+
+<main class="page">
+
+<!-- ╔═══════════════════════════════════════════
+     LECTURE 1 — CHAPTER 9
+═══════════════════════════════════════════╗ -->
+<div class="chapter-section chapter-9" id="lecture-1">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Lecture 1 · Chapter 9</span>
+    <h1>Sinusoidal Steady-State Analysis</h1>
+    <p>Phasors, impedance, KVL/KCL in frequency domain, circuit analysis methods, and source transformation.</p>
+  </div>
+
+  <!-- §1 SINUSOIDAL BASICS -->
+  <section class="section" id="s1-sinusoidal">
+    <div class="section-header">
+      <div class="section-icon">〜</div>
+      <div>
+        <div class="section-num">Section 1.1 · Fundamentals</div>
+        <h2 class="section-title">Sinusoidal Signals & RMS</h2>
+        <p class="section-desc">Time-domain signals, frequency, period, phase, and effective values.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb,#0891b2);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;position:relative;overflow:hidden;">
+      <div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;position:relative;z-index:1;">v(t) = V<sub>m</sub> cos(ωt + φ)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);position:relative;z-index:1;">The universal sinusoidal expression — every AC signal written in this form. Use cosine throughout.</div>
+    </div>
+
+    <div class="subsection-title">Core Sinusoidal Formulas</div>
+    <div class="grid-4">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Angular Frequency</div>
+        <div class="formula-main">ω = 2πf</div>
+        <div class="formula-desc">ω in rad/s, f in Hz. Converts cycles/s to radians/s.</div>
+        <div class="formula-when">When: Converting f ↔ ω</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Frequency</div>
+        <div class="formula-main">f = 1/T</div>
+        <div class="formula-desc">f in Hz, T = period in seconds. Cycles per second.</div>
+        <div class="formula-when">When: Period given, need f</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Period</div>
+        <div class="formula-main">T = 2π / ω</div>
+        <div class="formula-desc">Time for one complete cycle. Measured in seconds.</div>
+        <div class="formula-when">When: ω given, need T</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Phase Difference</div>
+        <div class="formula-main">Δφ = φ₁ − φ₂</div>
+        <div class="formula-desc">If Δφ &gt; 0 → signal 1 leads. If Δφ &lt; 0 → signal 1 lags.</div>
+        <div class="formula-when">When: Comparing two signals</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">sin ↔ cos Conversions</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">sin → cos</div>
+        <div class="formula-main">sin(ωt) = cos(ωt − 90°)</div>
+        <div class="formula-desc">Subtract 90° from phase to convert sin to cos form.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">cos → sin</div>
+        <div class="formula-main">cos(ωt) = sin(ωt + 90°)</div>
+        <div class="formula-desc">Add 90° to phase to convert cos to sin form.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Negative Sign</div>
+        <div class="formula-main">−cos(ωt) = cos(ωt ± 180°)</div>
+        <div class="formula-desc">Flip sign = add or subtract 180° from the phase angle.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">RMS Values</div>
+    <div class="grid-2">
+      <div class="highlight-block">
+        <div class="hl-left" style="background:var(--blue-xlt);">
+          <div class="hl-label" style="color:var(--blue);">⚡ Voltage RMS</div>
+          <div class="hl-title">V<sub>rms</sub> = V<sub>m</sub> / √2 ≈ 0.707 V<sub>m</sub></div>
+          <div class="hl-desc" style="color:var(--gray-700);">DC equivalent delivering same power. ALWAYS use rms in power calculations. Home "230V" = 230V<sub>rms</sub>.</div>
+        </div>
+        <div class="hl-right" style="background:var(--blue-light);color:var(--blue);">V<sub>m</sub>/√2</div>
+      </div>
+      <div class="highlight-block">
+        <div class="hl-left" style="background:var(--purple-light);">
+          <div class="hl-label" style="color:var(--purple);">⚡ Current RMS</div>
+          <div class="hl-title">I<sub>rms</sub> = I<sub>m</sub> / √2 ≈ 0.707 I<sub>m</sub></div>
+          <div class="hl-desc" style="color:var(--gray-700);">Same rule for current. Every power formula uses I<sub>rms</sub>, never the peak amplitude.</div>
+        </div>
+        <div class="hl-right" style="background:var(--purple-light);color:var(--purple);">I<sub>m</sub>/√2</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="insight-card"><div class="insight-label">💡 Why √2?</div><div class="insight-body">The average of cos²(x) over a full cycle = ½. So √(V<sub>m</sub>² × ½) = V<sub>m</sub>/√2. This is why rms is the "effective" value.</div></div>
+      <div class="mistake-card"><div class="mistake-label">⚠️ Classic Mistake</div><div class="mistake-body">NEVER mix peak and rms in one formula! If V<sub>m</sub>=10V and you need power, convert first: V<sub>rms</sub>=10/√2≈7.07V. Error = factor of 2!</div></div>
+    </div>
+  </section>
+
+  <!-- §1.2 PHASORS -->
+  <section class="section" id="s1-phasors">
+    <div class="section-header">
+      <div class="section-icon">∠</div>
+      <div>
+        <div class="section-num">Section 1.2 · Phasors</div>
+        <h2 class="section-title">Phasor System & Complex Operations</h2>
+        <p class="section-desc">Transform time-domain signals into complex numbers for algebraic circuit analysis.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#9333ea);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;">V = V<sub>m</sub>∠φ = V<sub>m</sub>cosφ + jV<sub>m</sub>sinφ</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">A phasor is a complex number encoding amplitude + phase. Time dependency (ωt) is implicit and dropped.</div>
+    </div>
+
+    <div class="subsection-title">Polar ↔ Rectangular Conversion</div>
+    <div class="grid-2">
+      <div class="card concept-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="concept-label">→ Polar to Rectangular · Given V<sub>m</sub>∠φ</div>
+        <div class="concept-title">X = V<sub>m</sub>cosφ &nbsp;|&nbsp; Y = V<sub>m</sub>sinφ &nbsp;|&nbsp; Result = X + jY</div>
+        <div class="concept-body">Multiply magnitude by cos for real part, by sin for imaginary. Works for any angle.</div>
+      </div></div>
+      <div class="card concept-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="concept-label">→ Rectangular to Polar · Given X + jY</div>
+        <div class="concept-title">|V| = √(X²+Y²) &nbsp;|&nbsp; φ = tan⁻¹(Y/X)</div>
+        <div class="concept-body">Magnitude = Pythagorean distance. Angle = arctan. Watch the quadrant of (X, Y)!</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Complex Arithmetic Rules</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Addition / Subtraction → Use Rectangular</div>
+        <div class="formula-main">(a+jb) ± (c+jd) = (a±c) + j(b±d)</div>
+        <div class="formula-desc">Add/subtract real and imaginary parts separately. NEVER do this in polar form!</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Multiplication → Use Polar</div>
+        <div class="formula-main">A∠α × B∠β = AB∠(α+β)</div>
+        <div class="formula-desc">Multiply magnitudes, ADD angles. Convert to polar before multiplying.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Division → Use Polar</div>
+        <div class="formula-main">(A∠α) / (B∠β) = (A/B)∠(α−β)</div>
+        <div class="formula-desc">Divide magnitudes, SUBTRACT angles. Convert to polar before dividing.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Conjugate</div>
+        <div class="formula-main">Z* = a−jb = |Z|∠(−φ)</div>
+        <div class="formula-desc">Negate imaginary part (rect) or negate angle (polar). Critical for S = VI*.</div>
+      </div></div>
+    </div>
+    <div class="insight-card" style="margin-top:14px;">
+      <div class="insight-label">💡 Operation Strategy</div>
+      <div class="insight-body">ADD/SUBTRACT → Rectangular. MULTIPLY/DIVIDE → Polar. Two-step workflow: convert for the operation, then convert back for the next.</div>
+    </div>
+  </section>
+
+  <!-- §1.3 IMPEDANCE -->
+  <section class="section" id="s1-impedance">
+    <div class="section-header">
+      <div class="section-icon">Z</div>
+      <div>
+        <div class="section-num">Section 1.3 · Impedance</div>
+        <h2 class="section-title">Impedance, Admittance & Circuit Laws</h2>
+        <p class="section-desc">AC Ohm's law, element impedances, KVL/KCL in phasor domain.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#0e7490,#06b6d4,#0284c7);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;">V = I · Z &nbsp;&nbsp; (Phasor Ohm's Law)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">Z replaces R. V and I are phasors. This one equation drives all AC circuit analysis.</div>
+    </div>
+
+    <div class="subsection-title">Element Impedances</div>
+    <div class="special-grid">
+      <div class="special-card" style="background:var(--blue-xlt);border:2px solid var(--blue-light);">
+        <div class="sc-element" style="color:var(--blue);">R</div>
+        <div class="sc-label" style="color:var(--blue);">Resistor</div>
+        <div class="sc-formula">Z<sub>R</sub> = R</div>
+        <div class="sc-desc">Real only. V & I in phase. θ = 0°. Y<sub>R</sub> = 1/R.</div>
+      </div>
+      <div class="special-card" style="background:var(--purple-light);border:2px solid rgba(124,58,237,.2);">
+        <div class="sc-element" style="color:var(--purple);">L</div>
+        <div class="sc-label" style="color:var(--purple);">Inductor</div>
+        <div class="sc-formula">Z<sub>L</sub> = jωL</div>
+        <div class="sc-desc">Pure +j. V leads I by 90°. ELI. Y<sub>L</sub> = 1/jωL.</div>
+      </div>
+      <div class="special-card" style="background:var(--cyan-xlt);border:2px solid rgba(6,182,212,.2);">
+        <div class="sc-element" style="color:var(--cyan);">C</div>
+        <div class="sc-label" style="color:var(--cyan);">Capacitor</div>
+        <div class="sc-formula">Z<sub>C</sub> = 1/jωC = −j/ωC</div>
+        <div class="sc-desc">Pure −j. I leads V by 90°. ICE. Y<sub>C</sub> = jωC.</div>
+      </div>
+    </div>
+    <div class="insight-card" style="margin-top:12px;">
+      <div class="insight-label">💡 ELI the ICEman</div>
+      <div class="insight-body"><strong>ELI:</strong> In an inductor (L), Voltage (E) before Current (I) → Voltage Leads. <strong>ICE:</strong> In a capacitor (C), Current (I) before Voltage (E) → Current Leads. DC: Z<sub>L</sub>=0 (short), Z<sub>C</sub>=∞ (open). HF: Z<sub>L</sub>=∞, Z<sub>C</sub>=0.</div>
+    </div>
+
+    <div class="subsection-title">Series & Parallel Combinations</div>
+    <div class="grid-2">
+      <div class="highlight-block">
+        <div class="hl-left" style="background:var(--blue-xlt);">
+          <div class="hl-label" style="color:var(--blue);">Series</div>
+          <div class="hl-title">Z<sub>eq</sub> = Z₁ + Z₂ + Z₃ + …</div>
+          <div class="hl-desc" style="color:var(--gray-700);">Add in RECTANGULAR. Same current. Voltage divider: V<sub>x</sub> = V<sub>s</sub>·Z<sub>x</sub>/Z<sub>tot</sub></div>
+        </div>
+        <div class="hl-right" style="background:var(--blue-light);color:var(--blue);">ADD<br>Rect.</div>
+      </div>
+      <div class="highlight-block">
+        <div class="hl-left" style="background:var(--cyan-xlt);">
+          <div class="hl-label" style="color:var(--cyan);">Parallel</div>
+          <div class="hl-title">Z<sub>eq</sub> = Z₁Z₂/(Z₁+Z₂) &nbsp; or &nbsp; Y<sub>eq</sub>=ΣY</div>
+          <div class="hl-desc" style="color:var(--gray-700);">Same voltage. Current divider: I₁=I<sub>s</sub>·Z₂/(Z₁+Z₂)</div>
+        </div>
+        <div class="hl-right" style="background:var(--cyan-light);color:#0e7490;">Y<sub>eq</sub><br>=ΣY</div>
+      </div>
+    </div>
+    <div class="mistake-card" style="margin-top:12px;">
+      <div class="mistake-label">⚠️ Parallel Trap</div>
+      <div class="mistake-body">NEVER add impedances directly in parallel. Z<sub>parallel</sub> ≠ Z₁+Z₂. Use Z=Z₁Z₂/(Z₁+Z₂) for 2 elements, or convert to admittance Y=Y₁+Y₂ then Z=1/Y<sub>total</sub>.</div>
+    </div>
+
+    <div class="subsection-title">KVL & KCL (Phasor Domain)</div>
+    <div class="grid-2">
+      <div class="card rule-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="rule-label">🔄 KVL — Kirchhoff Voltage Law</div>
+        <div class="rule-title">ΣV = 0 (any closed loop)</div>
+        <ul class="rule-list">
+          <li>Exactly the same as DC — but with phasors</li>
+          <li>All voltages must share the same ω</li>
+          <li>Add in RECTANGULAR form</li>
+          <li>Used in Mesh Current Method</li>
+        </ul>
+      </div></div>
+      <div class="card rule-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="rule-label">🔄 KCL — Kirchhoff Current Law</div>
+        <div class="rule-title">ΣI = 0 (any node)</div>
+        <ul class="rule-list">
+          <li>Currents entering = currents leaving (phasors)</li>
+          <li>Add in RECTANGULAR form</li>
+          <li>Used in Node Voltage Method</li>
+          <li>Also works for complex currents</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Admittance System</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Admittance</div>
+        <div class="formula-main">Y = 1/Z = G + jB</div>
+        <div class="formula-desc">G = conductance (real), B = susceptance (imag). Units: Siemens (S).</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Y — Elements</div>
+        <div class="formula-main">Y<sub>R</sub>=1/R, Y<sub>L</sub>=1/jωL, Y<sub>C</sub>=jωC</div>
+        <div class="formula-desc">Note: G ≠ 1/R when Z = R+jX (G = R/|Z|²).</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Parallel Admittance</div>
+        <div class="formula-main">Y<sub>eq</sub> = Y₁ + Y₂ + … + Y<sub>n</sub></div>
+        <div class="formula-desc">Parallel admittances add directly. Then Z<sub>eq</sub>=1/Y<sub>eq</sub>.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Δ–Y Transformations</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Δ → Y</div>
+        <div class="formula-main">Z₁=Z<sub>a</sub>Z<sub>b</sub>/(Z<sub>a</sub>+Z<sub>b</sub>+Z<sub>c</sub>)</div>
+        <div class="formula-desc">Each Y-impedance = product of adjacent Δ-impedances / sum of all Δ-impedances. Similar for Z₂, Z₃.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Y → Δ</div>
+        <div class="formula-main">Z<sub>a</sub>=Z₁+Z₃+Z₁Z₃/Z₂</div>
+        <div class="formula-desc">Each Δ-impedance = sum of both adjacent Y-impedances plus their product divided by the opposite Y-impedance.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- §1.4 ANALYSIS METHODS -->
+  <section class="section" id="s1-methods">
+    <div class="section-header">
+      <div class="section-icon">🔧</div>
+      <div>
+        <div class="section-num">Section 1.4 · Analysis Methods</div>
+        <h2 class="section-title">Node Voltage · Mesh Current · Superposition · Thevenin</h2>
+        <p class="section-desc">Systematic methods to solve any AC circuit — same as DC but with complex phasors.</p>
+      </div>
+    </div>
+
+    <div class="subsection-title">Node Voltage Method (NVM)</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 1 — Set Reference</div>
+        <div class="formula-main">Choose ground node (ref)</div>
+        <div class="formula-desc">Select node with most connections or the negative terminal of source as ground = 0V.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 2 — Apply KCL</div>
+        <div class="formula-main">ΣI<sub>leaving</sub> = 0 at each node</div>
+        <div class="formula-desc">At each unknown node: ΣV<sub>node</sub>/Z − ΣV<sub>adj</sub>/Z = I<sub>source</sub>. Build system of equations.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 3 — Solve</div>
+        <div class="formula-main">[Y][V] = [I]</div>
+        <div class="formula-desc">Matrix form: admittance matrix × node voltages = current sources. Solve for V₁, V₂…</div>
+      </div></div>
+    </div>
+    <div class="insight-card" style="margin-top:12px;">
+      <div class="insight-label">💡 NVM Best For</div>
+      <div class="insight-body">Many nodes, current sources, parallel branches. If a voltage source connects two non-reference nodes → create a supernode and write one KCL equation for both nodes together.</div>
+    </div>
+
+    <div class="subsection-title">Mesh Current Method (MCM)</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 1 — Assign Meshes</div>
+        <div class="formula-main">Assign I₁, I₂… clockwise</div>
+        <div class="formula-desc">Assign a mesh current to each independent loop. Use clockwise convention for consistency.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 2 — Apply KVL</div>
+        <div class="formula-main">ΣZ·I = ΣV<sub>source</sub></div>
+        <div class="formula-desc">Write KVL around each mesh: self-impedance × own current − mutual-impedance × adjacent current = V sources.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Step 3 — Solve</div>
+        <div class="formula-main">[Z][I] = [V]</div>
+        <div class="formula-desc">Matrix: impedance matrix × mesh currents = voltage sources. Solve for I₁, I₂…</div>
+      </div></div>
+    </div>
+    <div class="insight-card" style="margin-top:12px;">
+      <div class="insight-label">💡 MCM Best For</div>
+      <div class="insight-body">Multiple loops, voltage sources, series elements. If a current source is on the boundary of two meshes → create a supermesh bypassing that source.</div>
+    </div>
+
+    <div class="subsection-title">Superposition (Different Frequencies!)</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Procedure</div>
+        <div class="formula-main">x<sub>total</sub>(t) = x₁(t) + x₂(t) + …</div>
+        <div class="formula-desc">Kill all sources except one. Solve. Repeat for each source. Add time-domain results.</div>
+      </div></div>
+      <div class="card rule-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="rule-label">⚡ Different Frequency Warning</div>
+        <div class="rule-title">Sources with different ω₁, ω₂</div>
+        <ul class="rule-list">
+          <li>Solve each frequency separately in phasor domain</li>
+          <li>Convert each result back to time domain</li>
+          <li>ADD the time-domain signals (NOT phasors!)</li>
+          <li>Z<sub>L</sub> and Z<sub>C</sub> change with each ω</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="mistake-card" style="margin-top:12px;">
+      <div class="mistake-label">⚠️ Superposition Fatal Error</div>
+      <div class="mistake-body">NEVER add phasors from different frequencies! 5∠30° at ω₁=100 and 5∠30° at ω₂=200 CANNOT be combined as phasors. Convert each to v(t) = 5cos(ωt+30°) FIRST, then add.</div>
+    </div>
+
+    <div class="subsection-title">Source Transformation & Thevenin/Norton</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Source Transformation</div>
+        <div class="formula-main">I<sub>s</sub> = V<sub>s</sub>/Z &nbsp;|&nbsp; V<sub>s</sub> = I<sub>s</sub>·Z</div>
+        <div class="formula-desc">Voltage source (series Z) ↔ Current source (parallel Z). Z stays the same. Direction must match!</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Thevenin Equivalent</div>
+        <div class="formula-main">V<sub>TH</sub> = V<sub>oc</sub> &nbsp;|&nbsp; Z<sub>TH</sub> = V<sub>oc</sub>/I<sub>sc</sub></div>
+        <div class="formula-desc">V<sub>TH</sub> = open-circuit voltage. Z<sub>TH</sub>: kill independent sources, find impedance looking in. Or V<sub>oc</sub>/I<sub>sc</sub>.</div>
+      </div></div>
+    </div>
+    <div class="answer-card" style="margin-top:12px;">
+      <div class="answer-label">✅ Methods Comparison</div>
+      <div style="font-size:11px;color:#065f46;line-height:1.8;font-family:var(--font-body);">
+        NVM → many parallel branches &nbsp;|&nbsp; MCM → many series loops &nbsp;|&nbsp; Superposition → multiple sources &nbsp;|&nbsp; Thevenin → load analysis &nbsp;|&nbsp; Source Transform → simplify networks
+      </div>
+    </div>
+  </section>
+</div><!-- end chapter-9 -->
+
+<!-- ╔═══════════════════════════════════════════
+     LECTURE 2 — CHAPTER 10
+═══════════════════════════════════════════╗ -->
+<div class="chapter-section chapter-10" id="lecture-2">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Lecture 2 · Chapter 10</span>
+    <h1>Sinusoidal Steady-State Power Calculations</h1>
+    <p>Instantaneous, average, reactive, complex power, power factor, and maximum power transfer.</p>
+  </div>
+
+  <!-- §2.1 POWER BASICS -->
+  <section class="section" id="s2-power">
+    <div class="section-header">
+      <div class="section-icon">⚡</div>
+      <div>
+        <div class="section-num">Section 2.1 · Power Fundamentals</div>
+        <h2 class="section-title">P, Q, S — The Power Triangle</h2>
+        <p class="section-desc">Real power (W), reactive power (VAR), and complex power (VA).</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#064e3b,#10b981,#059669);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;">S = P + jQ = V · I* &nbsp;&nbsp; (Complex Power)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">Master power formula. S in VA, P in W, Q in VAR. I* = conjugate of current phasor.</div>
+    </div>
+
+    <div class="subsection-title">Power Triangle — P, Q, |S|</div>
+    <div class="grid-3">
+      <div class="card" style="border:2px solid var(--green);">
+        <div class="card-top-bar" style="background:var(--green);"></div>
+        <div class="card-body" style="text-align:center;">
+          <div style="font-size:28px;font-weight:700;color:var(--green);font-family:var(--font-mono);">P</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--green);margin:4px 0 8px;">Real Power (Watts)</div>
+          <div style="font-family:var(--font-mono);font-size:13px;background:var(--green-light);padding:8px;border-radius:var(--radius-sm);margin-bottom:8px;">P = V<sub>rms</sub>I<sub>rms</sub>cosθ</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gray-500);">= ½V<sub>m</sub>I<sub>m</sub>cosθ = |I|²R</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">Consumed as heat/work. Always ≥ 0 for passive.</div>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid var(--purple);">
+        <div class="card-top-bar" style="background:var(--purple);"></div>
+        <div class="card-body" style="text-align:center;">
+          <div style="font-size:28px;font-weight:700;color:var(--purple);font-family:var(--font-mono);">Q</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--purple);margin:4px 0 8px;">Reactive Power (VAR)</div>
+          <div style="font-family:var(--font-mono);font-size:13px;background:var(--purple-light);padding:8px;border-radius:var(--radius-sm);margin-bottom:8px;">Q = V<sub>rms</sub>I<sub>rms</sub>sinθ</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gray-500);">= ½V<sub>m</sub>I<sub>m</sub>sinθ = |I|²X</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">Stored/released by L & C. Does no net work.</div>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid var(--orange);">
+        <div class="card-top-bar" style="background:var(--orange);"></div>
+        <div class="card-body" style="text-align:center;">
+          <div style="font-size:28px;font-weight:700;color:var(--orange);font-family:var(--font-mono);">|S|</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--orange);margin:4px 0 8px;">Apparent Power (VA)</div>
+          <div style="font-family:var(--font-mono);font-size:13px;background:var(--orange-light);padding:8px;border-radius:var(--radius-sm);margin-bottom:8px;">|S| = √(P²+Q²)</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--gray-500);">= V<sub>rms</sub>I<sub>rms</sub></div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">Total source demand. Hypotenuse of power triangle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">All Power Formulas</div>
+    <div class="grid-4">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Instantaneous</div>
+        <div class="formula-main">p(t)=v(t)·i(t)</div>
+        <div class="formula-desc">= P + Pcos2ωt − Qsin2ωt. Frequency doubles!</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Complex Power</div>
+        <div class="formula-main">S = V·I* = ½VI*</div>
+        <div class="formula-desc">Use I* (conjugate). S = P+jQ. P=Re(S), Q=Im(S).</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Via Impedance</div>
+        <div class="formula-main">S = |I|²Z = |V|²/Z*</div>
+        <div class="formula-desc">P = |I|²R (watts), Q = |I|²X (VAR). Split by Z parts.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Conservation</div>
+        <div class="formula-main">S<sub>src</sub> = ΣS<sub>loads</sub></div>
+        <div class="formula-desc">P and Q separately conserved! Great for error-checking.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Power Factor & Special Cases</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Power Factor</div>
+        <div class="formula-main">pf = cosθ = P/|S|</div>
+        <div class="formula-desc">Range 0–1. Higher = more efficient. Unity pf = pure resistor load. θ = θ<sub>v</sub> − θ<sub>i</sub>.</div>
+      </div></div>
+      <div class="card" style="border-left:4px solid var(--blue);background:var(--blue-xlt);">
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:6px;">Lagging PF (Inductive)</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Current lags voltage</div>
+          <div style="font-size:11px;color:var(--gray-700);">Q &gt; 0, θ &gt; 0. Motors, transformers. ELI.</div>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--cyan);background:var(--cyan-xlt);">
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);margin-bottom:6px;">Leading PF (Capacitive)</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Current leads voltage</div>
+          <div style="font-size:11px;color:var(--gray-700);">Q &lt; 0, θ &lt; 0. Capacitor banks. ICE.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Special Element Cases</div>
+    <div class="special-grid">
+      <div class="special-card" style="background:var(--blue-xlt);border:2px solid var(--blue-light);">
+        <div class="sc-element" style="color:var(--blue);">R</div>
+        <div class="sc-label" style="color:var(--blue);">Pure Resistor</div>
+        <div class="sc-formula">Q = 0 &nbsp;|&nbsp; P = V·I &nbsp;|&nbsp; pf = 1</div>
+        <div class="sc-desc">All energy dissipated. θ=0°.</div>
+      </div>
+      <div class="special-card" style="background:var(--purple-light);border:2px solid rgba(124,58,237,.2);">
+        <div class="sc-element" style="color:var(--purple);">L</div>
+        <div class="sc-label" style="color:var(--purple);">Pure Inductor</div>
+        <div class="sc-formula">P = 0 &nbsp;|&nbsp; Q = +V·I &nbsp;|&nbsp; pf = 0 lag</div>
+        <div class="sc-desc">Energy stored in B-field then returned. θ=+90°.</div>
+      </div>
+      <div class="special-card" style="background:var(--cyan-xlt);border:2px solid rgba(6,182,212,.2);">
+        <div class="sc-element" style="color:var(--cyan);">C</div>
+        <div class="sc-label" style="color:var(--cyan);">Pure Capacitor</div>
+        <div class="sc-formula">P = 0 &nbsp;|&nbsp; Q = −V·I &nbsp;|&nbsp; pf = 0 lead</div>
+        <div class="sc-desc">Energy stored in E-field then returned. θ=−90°.</div>
+      </div>
+    </div>
+
+    <div class="insight-card" style="margin-top:14px;">
+      <div class="insight-label">💡 Why I* in S = VI*?</div>
+      <div class="insight-body">Without conjugate, angle = θ<sub>v</sub>+θ<sub>i</sub>. Using I* gives θ<sub>v</sub>−θ<sub>i</sub> = the impedance angle θ. This makes P=Re(S) and Q=Im(S) correct automatically.</div>
+    </div>
+  </section>
+
+  <!-- §2.2 MPT -->
+  <section class="section" id="s2-mpt">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div>
+        <div class="section-num">Section 2.2 · MPT</div>
+        <h2 class="section-title">Maximum Power Transfer</h2>
+        <p class="section-desc">Optimal load impedance for maximum real power delivery from a Thevenin source.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#7c2d12,#f59e0b,#d97706);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;">Z<sub>L</sub>(MPT) = Z<sub>TH</sub>* &nbsp;&nbsp;(Conjugate of Thevenin)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">Load must equal the complex conjugate of source impedance for max real power transfer.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border:1.5px solid var(--orange);">
+        <div class="card-top-bar" style="background:var(--orange);"></div>
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:8px;">Case A — Unrestricted Z<sub>L</sub></div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:10px;">Full Conjugate Match</div>
+          <div style="font-family:var(--font-mono);font-size:12px;background:var(--orange-light);padding:8px;border-radius:var(--radius-sm);margin-bottom:6px;">Z<sub>L</sub> = Z<sub>TH</sub>* = R<sub>TH</sub> − jX<sub>TH</sub></div>
+          <div style="font-family:var(--font-mono);font-size:12px;background:var(--orange-light);padding:8px;border-radius:var(--radius-sm);">P<sub>max</sub> = |V<sub>TH</sub>|² / (8R<sub>TH</sub>)  [if V<sub>TH</sub> is amplitude]<br>P<sub>max</sub> = |V<sub>TH</sub>|² / (4R<sub>TH</sub>)  [if V<sub>TH</sub> is rms]</div>
+        </div>
+      </div>
+      <div class="card" style="border:1.5px solid var(--red);">
+        <div class="card-top-bar" style="background:var(--red);"></div>
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px;">Case B — Restricted R<sub>L</sub>, X<sub>L</sub></div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:10px;">Best Under Constraints</div>
+          <div style="font-family:var(--font-mono);font-size:12px;background:var(--red-light);padding:8px;border-radius:var(--radius-sm);margin-bottom:6px;">Step 1: X<sub>L</sub> → −X<sub>TH</sub> (clip to limit)</div>
+          <div style="font-family:var(--font-mono);font-size:12px;background:var(--red-light);padding:8px;border-radius:var(--radius-sm);">Step 2: R<sub>L</sub> = √(R<sub>TH</sub>² + (X<sub>L</sub>+X<sub>TH</sub>)²)</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-card" style="margin-top:14px;">
+      <div class="insight-label">💡 Why Z<sub>TH</sub>*?</div>
+      <div class="insight-body">If Z<sub>TH</sub>=R+jX and Z<sub>L</sub>=R−jX, total = 2R (purely real). Reactive parts cancel → pure resistive circuit → current is maximized for a given R<sub>TH</sub> → maximum real power P=|I|²R<sub>L</sub>.</div>
+    </div>
+  </section>
+</div><!-- end chapter-10 -->
+
+<!-- ╔═══════════════════════════════════════════
+     LECTURE 3 — CHAPTER 11
+═══════════════════════════════════════════╗ -->
+<div class="chapter-section chapter-11" id="lecture-3">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Lecture 3 · Chapter 11</span>
+    <h1>Balanced Three-Phase Systems</h1>
+    <p>Phase sequences, Y and Δ connections, line vs phase relationships, and three-phase power.</p>
+  </div>
+
+  <section class="section" id="s3-3phase">
+    <div class="section-header">
+      <div class="section-icon">Υ</div>
+      <div>
+        <div class="section-num">Section 3.1 · Three-Phase Basics</div>
+        <h2 class="section-title">Balanced Voltages, Phase Sequence & Connections</h2>
+        <p class="section-desc">Three equal-amplitude, 120°-spaced sinusoidal voltages forming a balanced system.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#9333ea);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;">V<sub>a</sub>+V<sub>b</sub>+V<sub>c</sub> = 0 &nbsp;&nbsp;|&nbsp;&nbsp; |V<sub>a</sub>|=|V<sub>b</sub>|=|V<sub>c</sub>|=V<sub>φ</sub></div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">Balanced condition: equal magnitudes, 120° apart, vector sum = zero. All values are RMS.</div>
+    </div>
+
+    <div class="subsection-title">Phase Sequences</div>
+    <div class="grid-2">
+      <div class="card" style="border:1.5px solid var(--blue);">
+        <div class="card-top-bar" style="background:var(--blue);"></div>
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:8px;">Positive Sequence (abc)</div>
+          <div class="phase-grid">
+            <div class="phase-card phase-a"><div class="phase-label">Phase a</div><div class="phase-formula">V<sub>m</sub>∠0°</div></div>
+            <div class="phase-card phase-b"><div class="phase-label">Phase b</div><div class="phase-formula">V<sub>m</sub>∠−120°</div></div>
+            <div class="phase-card" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);"><div class="phase-label" style="color:var(--green);">Phase c</div><div class="phase-formula">V<sub>m</sub>∠+120°</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">b lags a by 120°. c leads a by 120°. Most common in practice.</div>
+        </div>
+      </div>
+      <div class="card" style="border:1.5px solid var(--purple);">
+        <div class="card-top-bar" style="background:var(--purple);"></div>
+        <div class="card-body">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--purple);margin-bottom:8px;">Negative Sequence (acb)</div>
+          <div class="phase-grid">
+            <div class="phase-card phase-a"><div class="phase-label">Phase a</div><div class="phase-formula">V<sub>m</sub>∠0°</div></div>
+            <div class="phase-card phase-b"><div class="phase-label">Phase b</div><div class="phase-formula">V<sub>m</sub>∠+120°</div></div>
+            <div class="phase-card" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);"><div class="phase-label" style="color:var(--green);">Phase c</div><div class="phase-formula">V<sub>m</sub>∠−120°</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">b leads a by 120°. c lags a by 120°. Reverses motor rotation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Line vs Phase — Y Connection</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Line Voltage (abc sequence)</div>
+        <div class="formula-main">V<sub>L</sub> = √3 · V<sub>φ</sub> &nbsp;&nbsp; @ +30°</div>
+        <div class="formula-desc">V<sub>AB</sub> = √3 V<sub>φ</sub>∠30°. Line voltages lead phase voltages by 30°. Three line voltages form balanced set.</div>
+        <div class="formula-when">Y-source/load: I<sub>line</sub> = I<sub>phase</sub></div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Δ Connection</div>
+        <div class="formula-main">V<sub>L</sub> = V<sub>φ</sub> &nbsp;|&nbsp; I<sub>L</sub> = √3 · I<sub>φ</sub></div>
+        <div class="formula-desc">In Δ: line voltage = phase voltage. Line current = √3 × phase current, lagging by 30° (abc).</div>
+        <div class="formula-when">Z<sub>Y</sub> = Z<sub>Δ</sub>/3 for conversion</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Balanced Y-Y Analysis</div>
+    <div class="grid-3">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Per-Phase Impedance</div>
+        <div class="formula-main">Z<sub>φ</sub> = Z<sub>g</sub> + Z<sub>l</sub> + Z<sub>A</sub></div>
+        <div class="formula-desc">Total per-phase = source internal + line + load impedance. Use single-phase equivalent circuit.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Line Current (a-phase)</div>
+        <div class="formula-main">I<sub>aA</sub> = V<sub>a'n</sub> / Z<sub>φ</sub></div>
+        <div class="formula-desc">V<sub>N</sub>=0 in balanced system → no neutral current! Solve a-phase, shift ±120° for b, c.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Y–Δ Phase Current</div>
+        <div class="formula-main">I<sub>AB</sub> = I<sub>aA</sub>∠(+30°) / √3</div>
+        <div class="formula-desc">Phase current in Δ-load = line current / √3, leading by 30° (abc). Full balance maintained.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Three-Phase Power</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Total Average Power</div>
+        <div class="formula-main">P<sub>T</sub> = 3V<sub>φ</sub>I<sub>φ</sub>cosθ = √3 V<sub>L</sub>I<sub>L</sub>cosθ</div>
+        <div class="formula-desc">3 × per-phase power. Same formula for Y and Δ loads. θ = impedance angle per phase.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Total Complex Power</div>
+        <div class="formula-main">S<sub>T</sub> = 3S<sub>φ</sub> = √3 V<sub>L</sub>I<sub>L</sub>∠θ</div>
+        <div class="formula-desc">Q<sub>T</sub>=3V<sub>φ</sub>I<sub>φ</sub>sinθ. |S<sub>T</sub>|=√(P<sub>T</sub>²+Q<sub>T</sub>²). S<sub>φ</sub>=V<sub>φ</sub>I<sub>φ</sub>*.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Quick Reference — Connection Rules</div>
+    <table class="comp-table" style="margin-top:8px;">
+      <thead>
+        <tr><th>Connection</th><th>V<sub>line</sub> vs V<sub>phase</sub></th><th>I<sub>line</sub> vs I<sub>phase</sub></th><th>Key Rule</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Y Source/Load</strong></td><td class="mono">V<sub>L</sub> = √3 V<sub>φ</sub> ∠+30°</td><td class="mono">I<sub>L</sub> = I<sub>φ</sub></td><td>Neutral exists; V<sub>N</sub>=0 (balanced)</td></tr>
+        <tr><td><strong>Δ Source/Load</strong></td><td class="mono">V<sub>L</sub> = V<sub>φ</sub></td><td class="mono">I<sub>L</sub> = √3 I<sub>φ</sub> ∠−30°</td><td>No neutral; convert Δ→Y for analysis</td></tr>
+        <tr><td><strong>Δ→Y Conversion</strong></td><td class="mono" colspan="2">Z<sub>Y</sub> = Z<sub>Δ</sub>/3</td><td>Divide each arm by 3; use single-phase equiv.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight-card" style="margin-top:14px;">
+      <div class="insight-label">💡 3-Phase Advantage</div>
+      <div class="insight-body">Three-phase power is constant (not pulsating like single-phase). P<sub>inst</sub>=3P<sub>avg</sub> at all times. That's why all large motors and generators are 3-phase — smoother torque, smaller conductors for same power, no neutral current in balanced load.</div>
+    </div>
+  </section>
+</div><!-- end chapter-11 -->
+
+<!-- ╔═══════════════════════════════════════════
+     LECTURE 4 — CHAPTER 14
+═══════════════════════════════════════════╗ -->
+<div class="chapter-section chapter-14" id="lecture-4">
+  <div class="chapter-header">
+    <span class="chapter-kicker">Lecture 4 · Chapter 14</span>
+    <h1>Frequency Selective Circuits (Filters)</h1>
+    <p>Transfer functions, LPF, HPF, BPF, BSF — cutoff frequency, bandwidth, quality factor, and resonance.</p>
+  </div>
+
+  <section class="section" id="s4-filters">
+    <div class="section-header">
+      <div class="section-icon">〰</div>
+      <div>
+        <div class="section-num">Section 4.1 · Transfer Function & Filter Theory</div>
+        <h2 class="section-title">Transfer Function H(jω) & Frequency Response</h2>
+        <p class="section-desc">Mathematical tool for analyzing how circuits respond as frequency varies from 0 → ∞.</p>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#7c2d12,#ea580c,#f59e0b);border-radius:var(--radius-xl);padding:28px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px;">
+      <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;">H(jω) = Y(jω) / X(jω) = Output / Input</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">Frequency response = plot of |H(jω)| and θ(jω) vs ω from 0 to ∞. Both magnitude and phase plots needed.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Cutoff Frequency (−3dB)</div>
+        <div class="formula-main">|H(jω<sub>c</sub>)| = H<sub>max</sub>/√2 ≈ 0.707H<sub>max</sub></div>
+        <div class="formula-desc">Frequency where power drops to half maximum. Also called half-power frequency. Divides passband from stopband.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Center Frequency (BPF/BSF)</div>
+        <div class="formula-main">ω<sub>o</sub> = 1/√LC = √(ω<sub>c1</sub>·ω<sub>c2</sub>)</div>
+        <div class="formula-desc">Resonant frequency where Z<sub>L</sub>+Z<sub>C</sub>=0. Circuit is purely resistive. Maximum (BPF) or minimum (BSF) response.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Four Filter Types</div>
+    <div class="filter-type-grid">
+      <div class="filter-card" style="border-top:4px solid var(--blue);">
+        <div class="filter-name" style="color:var(--blue);">🔵 Low Pass Filter (LPF)</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">Passes low frequencies, blocks high.</div>
+        <div class="filter-formula">RC: ω<sub>c</sub> = 1/RC</div>
+        <div class="filter-formula">RL: ω<sub>c</sub> = R/L</div>
+        <div class="filter-formula">|H(jω)| = (1/RC)/√(ω²+(1/RC)²)</div>
+        <div class="filter-desc">At ω=0: H=1 (full pass). At ω=∞: H=0 (full block). θ goes 0° → −90°. Output across C (RC) or R (RL).</div>
+      </div>
+      <div class="filter-card" style="border-top:4px solid var(--purple);">
+        <div class="filter-name" style="color:var(--purple);">🟣 High Pass Filter (HPF)</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">Passes high frequencies, blocks low.</div>
+        <div class="filter-formula">RC: ω<sub>c</sub> = 1/RC</div>
+        <div class="filter-formula">RL: ω<sub>c</sub> = R/L</div>
+        <div class="filter-formula">|H(jω)| = ω/√(ω²+(1/RC)²)</div>
+        <div class="filter-desc">At ω=0: H=0 (full block). At ω=∞: H=1 (full pass). θ goes +90° → 0°. Output across R (RC) or L (RL).</div>
+      </div>
+      <div class="filter-card" style="border-top:4px solid var(--green);">
+        <div class="filter-name" style="color:var(--green);">🟢 Band Pass Filter (BPF)</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">Passes a band of frequencies around ω<sub>o</sub>.</div>
+        <div class="filter-formula">ω<sub>o</sub> = 1/√LC</div>
+        <div class="filter-formula">β = R/L &nbsp;|&nbsp; Q = ω<sub>o</sub>L/R</div>
+        <div class="filter-formula">ω<sub>c1,2</sub> = −β/2 ± √((β/2)²+ω<sub>o</sub>²)</div>
+        <div class="filter-desc">Series RLC, output across R. At ω=0 and ∞: H→0. At ω=ω<sub>o</sub>: H=1. Higher Q → narrower band.</div>
+      </div>
+      <div class="filter-card" style="border-top:4px solid var(--orange);">
+        <div class="filter-name" style="color:var(--orange);">🟠 Band Stop Filter (BSF)</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">Rejects a band, passes rest (Notch).</div>
+        <div class="filter-formula">ω<sub>o</sub> = 1/√LC</div>
+        <div class="filter-formula">β = R/L &nbsp;|&nbsp; Q = ω<sub>o</sub>L/R</div>
+        <div class="filter-formula">Same ω<sub>c1,2</sub> as BPF</div>
+        <div class="filter-desc">Series RLC, output across L+C. At ω=0 and ∞: H=1. At ω=ω<sub>o</sub>: H=0. Mirror of BPF.</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">BPF/BSF Key Parameters</div>
+    <div class="grid-4">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Bandwidth</div>
+        <div class="formula-main">β = ω<sub>c2</sub>−ω<sub>c1</sub> = R/L</div>
+        <div class="formula-desc">Width of the passband in rad/s. Larger R → wider β. Series RLC.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Quality Factor</div>
+        <div class="formula-main">Q = ω<sub>o</sub>/β = ω<sub>o</sub>L/R</div>
+        <div class="formula-desc">Sharpness/selectivity. High Q → narrow band → more selective filter.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Geometric Mean</div>
+        <div class="formula-main">ω<sub>o</sub> = √(ω<sub>c1</sub>·ω<sub>c2</sub>)</div>
+        <div class="formula-desc">Center freq = geometric mean of cutoff freqs. NOT arithmetic mean!</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Parallel RLC (BSF)</div>
+        <div class="formula-main">β = 1/RC &nbsp;|&nbsp; Q = ω<sub>o</sub>CR²</div>
+        <div class="formula-desc">Parallel configuration gives inverted roles of R: larger R → narrower band.</div>
+      </div></div>
+    </div>
+
+    <div class="subsection-title">Filter Design Formulas</div>
+    <div class="grid-2">
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Series RL/RC LPF & HPF Cutoff</div>
+        <div class="formula-main">ω<sub>c</sub> = R/L &nbsp; (RL) &nbsp;|&nbsp; ω<sub>c</sub> = 1/RC &nbsp; (RC)</div>
+        <div class="formula-desc">Rearrange to find L or C: L = R/ω<sub>c</sub> for RL; C = 1/(ω<sub>c</sub>R) for RC. Simple first-order filters.</div>
+      </div></div>
+      <div class="card formula-card"><div class="card-top-bar"></div><div class="card-body">
+        <div class="formula-label">Loaded Filter Effect</div>
+        <div class="formula-main">K = R<sub>L</sub>/(R<sub>L</sub>+R) &nbsp;|&nbsp; ω<sub>c</sub>(loaded) = K·ω<sub>c</sub></div>
+        <div class="formula-desc">Load resistance reduces passband magnitude and shifts cutoff. Account for R<sub>L</sub> in practical designs.</div>
+      </div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="insight-card">
+        <div class="insight-label">💡 Filter Identity — Same Circuit, Different Output</div>
+        <div class="insight-body">RC circuit with output across C → LPF. Same circuit with output across R → HPF. RL: output across R → LPF; output across L → HPF. The OUTPUT TERMINAL determines the filter type!</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-label">⚠️ Arithmetic vs Geometric Mean</div>
+        <div class="mistake-body">ω<sub>o</sub> = √(ω<sub>c1</sub>·ω<sub>c2</sub>) NOT (ω<sub>c1</sub>+ω<sub>c2</sub>)/2. The center frequency is always the geometric mean of the two cutoffs. This matters when Q &lt; 5 (asymmetric band).</div>
+      </div>
+    </div>
+  </section>
+</div><!-- end chapter-14 -->
+
+<!-- ═══════════════════════════════════════════
+     MINDMAP
+═══════════════════════════════════════════ -->
+<section class="mindmap-section" id="mindmap">
+  <div class="mindmap-container">
+    <h2 class="mindmap-title">⚡ Full Course <span>Mindmap</span></h2>
+    <div class="mindmap-root">
+      <div class="mm-center">AC Circuit Analysis — Complete Course Map</div>
+      <div class="mm-branches">
+
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-header">§ Ch.9 — Fundamentals</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">v(t) = Vm cos(ωt+φ)</div>
+            <div class="mm-item">f = 1/T, ω = 2πf</div>
+            <div class="mm-item">Vrms = Vm/√2</div>
+            <div class="mm-item">sin ↔ cos conversions</div>
+            <div class="mm-item">Phase lead/lag rules</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 9, §1</div>
+        </div>
+
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-header">§ Ch.9 — Phasors</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">V = Vm∠φ (polar)</div>
+            <div class="mm-item">V = X + jY (rect)</div>
+            <div class="mm-item">Euler: e^jθ = cosθ+jsinθ</div>
+            <div class="mm-item">Add → Rect, ×÷ → Polar</div>
+            <div class="mm-item">Conjugate Z* = flip Im</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 9, §2</div>
+        </div>
+
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-header">§ Ch.9 — Impedance</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">V = IZ (phasor Ohm)</div>
+            <div class="mm-item">ZR=R, ZL=jωL, ZC=1/jωC</div>
+            <div class="mm-item">Z = R + jX</div>
+            <div class="mm-item">Y = G + jB = 1/Z</div>
+            <div class="mm-item">Series add, parallel Y-add</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 9, §3</div>
+        </div>
+
+        <div class="mm-branch mm-b4">
+          <div class="mm-branch-header">§ Ch.9 — Circuit Methods</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">KVL / KCL (phasor)</div>
+            <div class="mm-item">Node Voltage Method</div>
+            <div class="mm-item">Mesh Current Method</div>
+            <div class="mm-item">Superposition (per ω!)</div>
+            <div class="mm-item">Source Transformation</div>
+            <div class="mm-item">Thevenin / Norton</div>
+            <div class="mm-item">Δ–Y Transformation</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 9, §4</div>
+        </div>
+
+        <div class="mm-branch mm-b5">
+          <div class="mm-branch-header">§ Ch.10 — AC Power</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">S = P + jQ = VI*</div>
+            <div class="mm-item">P = Vrms·Irms·cosθ (W)</div>
+            <div class="mm-item">Q = Vrms·Irms·sinθ (VAR)</div>
+            <div class="mm-item">|S| = √(P²+Q²) (VA)</div>
+            <div class="mm-item">pf = cosθ = P/|S|</div>
+            <div class="mm-item">Conservation: S = ΣSloads</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 10, §1</div>
+        </div>
+
+        <div class="mm-branch mm-b6">
+          <div class="mm-branch-header">§ Ch.10 — MPT</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">ZL = ZTH* (conjugate)</div>
+            <div class="mm-item">Pmax = |VTH|²/8RTH</div>
+            <div class="mm-item">Restricted: clip XL first</div>
+            <div class="mm-item">RL = √(RTH²+(XL+XTH)²)</div>
+            <div class="mm-item">Find Thevenin first!</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 10, §2</div>
+        </div>
+
+        <div class="mm-branch mm-b7">
+          <div class="mm-branch-header">§ Ch.11 — Three-Phase</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">Va+Vb+Vc = 0</div>
+            <div class="mm-item">abc (+ve) / acb (−ve) seq.</div>
+            <div class="mm-item">Y: VL=√3 Vφ ∠+30°</div>
+            <div class="mm-item">Δ: IL=√3 Iφ ∠−30°</div>
+            <div class="mm-item">ZY = ZΔ/3</div>
+            <div class="mm-item">PT = √3 VL IL cosθ</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 11</div>
+        </div>
+
+        <div class="mm-branch mm-b8">
+          <div class="mm-branch-header">§ Ch.14 — Filters</div>
+          <div class="mm-branch-items">
+            <div class="mm-item">H(jω) = Output/Input</div>
+            <div class="mm-item">LPF: ωc=1/RC or R/L</div>
+            <div class="mm-item">HPF: same ωc, diff. output</div>
+            <div class="mm-item">BPF: ωo=1/√LC, β=R/L</div>
+            <div class="mm-item">BSF: output across L+C</div>
+            <div class="mm-item">Q = ωo/β (selectivity)</div>
+          </div>
+          <div class="mm-branch-footer">Ch. 14</div>
+        </div>
+
+      </div><!-- /.mm-branches -->
+    </div><!-- /.mindmap-root -->
+  </div><!-- /.mindmap-container -->
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FLASHCARDS
+═══════════════════════════════════════════ -->
+<section class="flashcard-section" id="flashcards">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--gray-100);">🃏</div>
+    <div>
+      <div class="section-num">Quick Revision</div>
+      <h2 class="section-title">⚡ Flashcards — Tap to Flip</h2>
+      <p class="section-desc">Click any card to reveal the answer. Filter by topic to focus your revision.</p>
+    </div>
+  </div>
+
+  <div class="flashcard-filter-bar">
+    <button class="fc-filter-btn active" data-category="all">All</button>
+    <button class="fc-filter-btn" data-category="sinusoidal">Sinusoidal</button>
+    <button class="fc-filter-btn" data-category="phasor">Phasors</button>
+    <button class="fc-filter-btn" data-category="impedance">Impedance</button>
+    <button class="fc-filter-btn" data-category="power">Power</button>
+    <button class="fc-filter-btn" data-category="3phase">3-Phase</button>
+    <button class="fc-filter-btn" data-category="filters">Filters</button>
+  </div>
+
+  <div class="flashcard-grid">
+
+    <!-- Sinusoidal -->
+    <div class="flashcard fc-blue" data-category="sinusoidal">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-blue">Sinusoidal</div>
+          <div class="flashcard-q">What is the RMS value of a sinusoidal voltage with amplitude V<sub>m</sub>?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V<sub>rms</sub> = V<sub>m</sub> / √2</div>
+          <div class="flashcard-answer">≈ 0.707 × V<sub>m</sub>. Average of cos²(x) = ½, so rms² = V<sub>m</sub>²/2.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-blue" data-category="sinusoidal">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-blue">Sinusoidal</div>
+          <div class="flashcard-q">Express sin(ωt + 30°) in cosine form.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">cos(ωt + 30° − 90°)</div>
+          <div class="flashcard-answer">= cos(ωt − 60°). Rule: sin(x) = cos(x − 90°). Subtract 90° from phase.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-blue" data-category="sinusoidal">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-blue">Sinusoidal</div>
+          <div class="flashcard-q">What does a positive phase angle φ mean for v(t) = V<sub>m</sub>cos(ωt+φ)?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Signal shifts LEFT in time</div>
+          <div class="flashcard-answer">The signal starts earlier. +φ = leading. −φ = lagging = shifts right. Phase is measured in degrees vs cos(ωt).</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phasors -->
+    <div class="flashcard fc-purple" data-category="phasor">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-purple">Phasors</div>
+          <div class="flashcard-q">Convert 10∠53.13° to rectangular form.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">6 + j8</div>
+          <div class="flashcard-answer">X = 10cos(53.13°) = 6. Y = 10sin(53.13°) = 8. Check: √(36+64)=10 ✓</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-purple" data-category="phasor">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-purple">Phasors</div>
+          <div class="flashcard-q">Which operations use rectangular form? Which use polar?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Add/Sub → Rect | ×÷ → Polar</div>
+          <div class="flashcard-answer">Addition/Subtraction in rectangular. Multiplication/Division in polar. These are the two cardinal rules.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-purple" data-category="phasor">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-purple">Phasors</div>
+          <div class="flashcard-q">What is the conjugate of Z = 3 − j4?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z* = 3 + j4 = 5∠+53.13°</div>
+          <div class="flashcard-answer">Flip sign of imaginary part. In polar: negate the angle. |Z|=5∠−53.13° → Z*=5∠+53.13°.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impedance -->
+    <div class="flashcard fc-cyan" data-category="impedance">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-cyan">Impedance</div>
+          <div class="flashcard-q">What is the impedance of a capacitor C at frequency ω?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>C</sub> = 1/jωC = −j/ωC</div>
+          <div class="flashcard-answer">Pure imaginary, negative. At DC (ω=0): Z→∞ (open). At high freq: Z→0 (short). ICE: current leads.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-cyan" data-category="impedance">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-cyan">Impedance</div>
+          <div class="flashcard-q">What is the impedance of an inductor L at frequency ω?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>L</sub> = jωL</div>
+          <div class="flashcard-answer">Pure imaginary, positive. At DC: Z=0 (short). At high freq: Z→∞ (open). ELI: voltage leads current by 90°.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-cyan" data-category="impedance">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-cyan">Impedance</div>
+          <div class="flashcard-q">How do you combine two parallel impedances Z₁ and Z₂?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z = Z₁Z₂ / (Z₁+Z₂)</div>
+          <div class="flashcard-answer">Product over sum — same formula as resistors but with complex numbers. Or use Y<sub>eq</sub>=Y₁+Y₂ then Z=1/Y<sub>eq</sub>.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Power -->
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">What is the complex power formula S?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">S = V · I* = P + jQ</div>
+          <div class="flashcard-answer">I* = conjugate of current. P=Re(S) in W, Q=Im(S) in VAR, |S| in VA. Also S=|I|²Z=|V|²/Z*.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">What is the power factor and what does pf=0.8 lagging mean?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">pf = cosθ = P/|S|</div>
+          <div class="flashcard-answer">pf=0.8 lag → θ=36.87°, inductive load, Q&gt;0. sinθ=0.6. Lagging = current lags voltage. Inductive = ELI.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">For maximum power transfer, what should Z<sub>L</sub> equal?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>L</sub> = Z<sub>TH</sub>*</div>
+          <div class="flashcard-answer">Conjugate of Thevenin. P<sub>max</sub>=|V<sub>TH</sub>|²/(8R<sub>TH</sub>) [peak] or /4R<sub>TH</sub> [rms]. Reactive parts cancel, circuit becomes resistive.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Phase -->
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">In a balanced Y-connected system, what is V<sub>line</sub> in terms of V<sub>phase</sub>?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V<sub>L</sub> = √3 · V<sub>φ</sub> ∠+30°</div>
+          <div class="flashcard-answer">Line voltage = √3 × phase voltage, leading by 30° (abc). Example: V<sub>φ</sub>=230V → V<sub>L</sub>=400V (typical grid).</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">What is the relationship between Z<sub>Y</sub> and Z<sub>Δ</sub> for balanced loads?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>Y</sub> = Z<sub>Δ</sub> / 3</div>
+          <div class="flashcard-answer">To convert Δ-load to equivalent Y for single-phase analysis: divide each arm by 3. Then use single-phase equivalent circuit.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">What is the total average power of a balanced 3-phase load?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">P<sub>T</sub> = √3 V<sub>L</sub>I<sub>L</sub>cosθ</div>
+          <div class="flashcard-answer">Also = 3V<sub>φ</sub>I<sub>φ</sub>cosθ. Same formula for Y and Δ loads. θ = load impedance angle per phase.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flashcard fc-red" data-category="filters">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Filters</div>
+          <div class="flashcard-q">What is the cutoff frequency of a series RC LPF?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">ω<sub>c</sub> = 1/RC</div>
+          <div class="flashcard-answer">At ω<sub>c</sub>: |H|=1/√2≈0.707. Output across C. At DC: full pass. At HF: full block. C=1/(ω<sub>c</sub>R).</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="filters">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Filters</div>
+          <div class="flashcard-q">What are ω<sub>o</sub>, β, and Q in a series RLC BPF?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">ω<sub>o</sub>=1/√LC &nbsp; β=R/L &nbsp; Q=ω<sub>o</sub>/β</div>
+          <div class="flashcard-answer">ω<sub>o</sub>=center freq (resonance), β=bandwidth (passband width), Q=selectivity. Higher Q → narrower, sharper band.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="filters">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Filters</div>
+          <div class="flashcard-q">How does BPF differ from BSF using the same RLC series circuit?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">BPF: output across R<br>BSF: output across L+C</div>
+          <div class="flashcard-answer">Same circuit — different output terminal! BPF passes ω<sub>o</sub>, blocks rest. BSF blocks ω<sub>o</sub>, passes rest. Both have same ω<sub>c1</sub>, ω<sub>c2</sub>, and ω<sub>o</sub>.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-cyan" data-category="impedance">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-cyan">Methods</div>
+          <div class="flashcard-q">When should you use Node Voltage vs Mesh Current method?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">NVM: nodes &lt; meshes<br>MCM: meshes &lt; nodes</div>
+          <div class="flashcard-answer">NVM for many parallel branches / current sources. MCM for many loops / voltage sources. Count unknowns to choose. Both give the same answer.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">A purely inductive load has P=0. Why?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">P = Vrms·Irms·cos(90°) = 0</div>
+          <div class="flashcard-answer">V leads I by 90° for inductor. cosθ = cos90° = 0. Energy stored in B-field during one half-cycle is completely returned in the next. No net energy consumed.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-purple" data-category="phasor">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-purple">Phasors</div>
+          <div class="flashcard-q">Why can't you add phasors from sources with different frequencies?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Only same-ω phasors can add</div>
+          <div class="flashcard-answer">Phasors assume e^jωt — same ω for all. Different frequencies → use superposition: solve each ω separately, convert to v(t), then ADD time-domain signals.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.flashcard-grid -->
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DARK SUMMARY BANNER
+═══════════════════════════════════════════ -->
+<div class="dark-banner" style="margin-top:48px;">
+  <div style="position:relative;z-index:1;">
+    <div class="dark-banner-title">🔑 The Core Insight</div>
+    <div class="dark-banner-body">
+      AC circuits are DC circuits where R→Z (complex), V&I→phasors, and power→S (complex).
+      Every DC technique — KVL, KCL, Thevenin, superposition — works identically in the phasor domain.
+      Master phasor arithmetic and AC analysis becomes algebraic problem-solving.
+    </div>
+    <div class="key-formula-strip">
+      <div class="key-formula-chip" style="background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);">
+        <div class="kf-eq" style="color:var(--cyan);">V = I·Z</div>
+        <div class="kf-lbl">Phasor Ohm's Law</div>
+      </div>
+      <div class="key-formula-chip" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);">
+        <div class="kf-eq" style="color:var(--green);">S = V·I*</div>
+        <div class="kf-lbl">Complex Power</div>
+      </div>
+      <div class="key-formula-chip" style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);">
+        <div class="kf-eq" style="color:var(--orange);">Z<sub>L</sub>=Z<sub>TH</sub>*</div>
+        <div class="kf-lbl">Max Power Transfer</div>
+      </div>
+      <div class="key-formula-chip" style="background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);">
+        <div class="kf-eq" style="color:#c4b5fd;">V<sub>L</sub>=√3·V<sub>φ</sub></div>
+        <div class="kf-lbl">3-Phase Y Line</div>
+      </div>
+      <div class="key-formula-chip" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);">
+        <div class="kf-eq" style="color:#fca5a5;">ω<sub>c</sub>=1/RC</div>
+        <div class="kf-lbl">RC Filter Cutoff</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MASTER FORMULA REFERENCE (All 4 Chapters)
+═══════════════════════════════════════════ -->
+<section class="section" id="reference" style="padding-top:60px;">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--gray-100);">📋</div>
+    <div>
+      <div class="section-num">Complete Reference</div>
+      <h2 class="section-title">Master Formula Reference Card</h2>
+      <p class="section-desc">Every key formula from all 4 lectures — grouped by chapter. Print-ready cheat sheet.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:20px;">
+
+    <!-- Chapter 9 Reference -->
+    <div>
+      <div class="subsection-title" style="margin-top:0;">Ch.9 — Signals & Phasors</div>
+      <table class="comp-table">
+        <thead><tr><th colspan="2">⚡ Sinusoidal & RMS</th></tr></thead>
+        <tbody>
+          <tr><td>Sinusoidal voltage</td><td class="mono">v(t) = V<sub>m</sub>cos(ωt+φ)</td></tr>
+          <tr><td>Angular frequency</td><td class="mono">ω = 2πf = 2π/T</td></tr>
+          <tr><td>RMS voltage</td><td class="mono">V<sub>rms</sub> = V<sub>m</sub>/√2</td></tr>
+          <tr><td>RMS current</td><td class="mono">I<sub>rms</sub> = I<sub>m</sub>/√2</td></tr>
+          <tr><td>sin→cos</td><td class="mono">sin(ωt) = cos(ωt−90°)</td></tr>
+          <tr><td>−cos identity</td><td class="mono">−cos(ωt) = cos(ωt±180°)</td></tr>
+        </tbody>
+      </table>
+      <table class="comp-table" style="margin-top:8px;">
+        <thead><tr><th colspan="2">∠ Phasors & Operations</th></tr></thead>
+        <tbody>
+          <tr><td>Phasor (polar)</td><td class="mono">V = V<sub>m</sub>∠φ</td></tr>
+          <tr><td>Phasor (rect)</td><td class="mono">V = V<sub>m</sub>cosφ + jV<sub>m</sub>sinφ</td></tr>
+          <tr><td>Magnitude</td><td class="mono">|V| = √(X²+Y²)</td></tr>
+          <tr><td>Phase angle</td><td class="mono">φ = tan⁻¹(Y/X)</td></tr>
+          <tr><td>Multiply (polar)</td><td class="mono">A∠α × B∠β = AB∠(α+β)</td></tr>
+          <tr><td>Divide (polar)</td><td class="mono">A∠α / B∠β = (A/B)∠(α−β)</td></tr>
+          <tr><td>Conjugate</td><td class="mono">Z* = a−jb = |Z|∠(−φ)</td></tr>
+        </tbody>
+      </table>
+      <table class="comp-table" style="margin-top:8px;">
+        <thead><tr><th colspan="2">Z Impedance System</th></tr></thead>
+        <tbody>
+          <tr><td>Ohm's Law (phasor)</td><td class="mono">V = I·Z</td></tr>
+          <tr><td>Resistor</td><td class="mono">Z<sub>R</sub> = R</td></tr>
+          <tr><td>Inductor</td><td class="mono">Z<sub>L</sub> = jωL</td></tr>
+          <tr><td>Capacitor</td><td class="mono">Z<sub>C</sub> = 1/jωC = −j/ωC</td></tr>
+          <tr><td>Series</td><td class="mono">Z<sub>eq</sub> = Z₁+Z₂+…</td></tr>
+          <tr><td>Parallel (2)</td><td class="mono">Z<sub>eq</sub> = Z₁Z₂/(Z₁+Z₂)</td></tr>
+          <tr><td>Admittance</td><td class="mono">Y = 1/Z = G+jB</td></tr>
+          <tr><td>Parallel Y</td><td class="mono">Y<sub>eq</sub> = Y₁+Y₂+…</td></tr>
+          <tr><td>Source transform</td><td class="mono">I<sub>s</sub>=V<sub>s</sub>/Z, V<sub>s</sub>=I<sub>s</sub>·Z</td></tr>
+          <tr><td>V<sub>TH</sub></td><td class="mono">Open-circuit voltage</td></tr>
+          <tr><td>Z<sub>TH</sub></td><td class="mono">Kill sources, find Z</td></tr>
+          <tr><td>Δ→Y</td><td class="mono">Z<sub>Y</sub> = Z<sub>a</sub>Z<sub>b</sub>/(Z<sub>a</sub>+Z<sub>b</sub>+Z<sub>c</sub>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <!-- Chapter 10 Reference -->
+      <div class="subsection-title" style="margin-top:0;">Ch.10 — AC Power</div>
+      <table class="comp-table">
+        <thead><tr><th colspan="2">⚡ Power System</th></tr></thead>
+        <tbody>
+          <tr><td>Instantaneous</td><td class="mono">p(t) = v(t)·i(t)</td></tr>
+          <tr><td>Average power</td><td class="mono">P = ½V<sub>m</sub>I<sub>m</sub>cosθ (W)</td></tr>
+          <tr><td>P (rms form)</td><td class="mono">P = V<sub>rms</sub>I<sub>rms</sub>cosθ</td></tr>
+          <tr><td>Reactive power</td><td class="mono">Q = V<sub>rms</sub>I<sub>rms</sub>sinθ (VAR)</td></tr>
+          <tr><td>Complex power</td><td class="mono">S = V·I* = P+jQ (VA)</td></tr>
+          <tr><td>S via Z</td><td class="mono">S = |I|²Z = |V|²/Z*</td></tr>
+          <tr><td>Apparent power</td><td class="mono">|S| = √(P²+Q²) = V<sub>rms</sub>I<sub>rms</sub></td></tr>
+          <tr><td>Power factor</td><td class="mono">pf = cosθ = P/|S|</td></tr>
+          <tr><td>Lagging pf</td><td class="mono">Inductive, Q&gt;0, θ&gt;0</td></tr>
+          <tr><td>Leading pf</td><td class="mono">Capacitive, Q&lt;0, θ&lt;0</td></tr>
+          <tr><td>Conservation</td><td class="mono">S<sub>source</sub> = ΣS<sub>loads</sub></td></tr>
+        </tbody>
+      </table>
+      <table class="comp-table" style="margin-top:8px;">
+        <thead><tr><th colspan="2">🎯 Maximum Power Transfer</th></tr></thead>
+        <tbody>
+          <tr><td>MPT condition</td><td class="mono">Z<sub>L</sub> = Z<sub>TH</sub>*</td></tr>
+          <tr><td>P<sub>max</sub> (amplitude)</td><td class="mono">|V<sub>TH</sub>|²/(8R<sub>TH</sub>)</td></tr>
+          <tr><td>P<sub>max</sub> (rms)</td><td class="mono">|V<sub>TH</sub>|²/(4R<sub>TH</sub>)</td></tr>
+          <tr><td>Restricted X<sub>L</sub></td><td class="mono">X<sub>L</sub>→−X<sub>TH</sub> (clip to limit)</td></tr>
+          <tr><td>Restricted R<sub>L</sub></td><td class="mono">√(R<sub>TH</sub>²+(X<sub>L</sub>+X<sub>TH</sub>)²)</td></tr>
+          <tr><td>R-only MPT</td><td class="mono">R<sub>L</sub> = |Z<sub>TH</sub>|</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Chapter 11 Reference -->
+      <div class="subsection-title">Ch.11 — Three-Phase</div>
+      <table class="comp-table">
+        <thead><tr><th colspan="2">Υ Three-Phase System</th></tr></thead>
+        <tbody>
+          <tr><td>Balance condition</td><td class="mono">V<sub>a</sub>+V<sub>b</sub>+V<sub>c</sub> = 0</td></tr>
+          <tr><td>+ve sequence (abc)</td><td class="mono">V<sub>a</sub>=V<sub>m</sub>∠0°, V<sub>b</sub>=V<sub>m</sub>∠−120°</td></tr>
+          <tr><td>−ve sequence (acb)</td><td class="mono">V<sub>a</sub>=V<sub>m</sub>∠0°, V<sub>b</sub>=V<sub>m</sub>∠+120°</td></tr>
+          <tr><td>Y: line voltage</td><td class="mono">V<sub>L</sub> = √3·V<sub>φ</sub>∠+30° (abc)</td></tr>
+          <tr><td>Y: line current</td><td class="mono">I<sub>L</sub> = I<sub>φ</sub></td></tr>
+          <tr><td>Δ: line voltage</td><td class="mono">V<sub>L</sub> = V<sub>φ</sub></td></tr>
+          <tr><td>Δ: line current</td><td class="mono">I<sub>L</sub> = √3·I<sub>φ</sub>∠−30° (abc)</td></tr>
+          <tr><td>Δ→Y conversion</td><td class="mono">Z<sub>Y</sub> = Z<sub>Δ</sub>/3</td></tr>
+          <tr><td>Total real power</td><td class="mono">P<sub>T</sub> = √3·V<sub>L</sub>I<sub>L</sub>cosθ</td></tr>
+          <tr><td>Total reactive</td><td class="mono">Q<sub>T</sub> = √3·V<sub>L</sub>I<sub>L</sub>sinθ</td></tr>
+          <tr><td>Total complex</td><td class="mono">S<sub>T</sub> = 3S<sub>φ</sub> = √3·V<sub>L</sub>I<sub>L</sub>∠θ</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Chapter 14 Reference -->
+      <div class="subsection-title">Ch.14 — Filters</div>
+      <table class="comp-table">
+        <thead><tr><th colspan="2">〰 Frequency Selective Circuits</th></tr></thead>
+        <tbody>
+          <tr><td>Transfer function</td><td class="mono">H(jω) = Output/Input</td></tr>
+          <tr><td>Cutoff definition</td><td class="mono">|H(jω<sub>c</sub>)| = H<sub>max</sub>/√2</td></tr>
+          <tr><td>LPF (RC) cutoff</td><td class="mono">ω<sub>c</sub> = 1/RC</td></tr>
+          <tr><td>LPF (RL) cutoff</td><td class="mono">ω<sub>c</sub> = R/L</td></tr>
+          <tr><td>HPF cutoff</td><td class="mono">Same ω<sub>c</sub>, diff. output port</td></tr>
+          <tr><td>Center frequency</td><td class="mono">ω<sub>o</sub> = 1/√LC = √(ω<sub>c1</sub>·ω<sub>c2</sub>)</td></tr>
+          <tr><td>Bandwidth (series)</td><td class="mono">β = R/L = ω<sub>c2</sub>−ω<sub>c1</sub></td></tr>
+          <tr><td>Bandwidth (parallel)</td><td class="mono">β = 1/RC</td></tr>
+          <tr><td>Quality factor</td><td class="mono">Q = ω<sub>o</sub>/β = ω<sub>o</sub>L/R</td></tr>
+          <tr><td>Lower cutoff</td><td class="mono">ω<sub>c1</sub> = −β/2+√((β/2)²+ω<sub>o</sub>²)</td></tr>
+          <tr><td>Upper cutoff</td><td class="mono">ω<sub>c2</sub> = +β/2+√((β/2)²+ω<sub>o</sub>²)</td></tr>
+          <tr><td>BPF output</td><td class="mono">Across R (series RLC)</td></tr>
+          <tr><td>BSF output</td><td class="mono">Across L+C (series RLC)</td></tr>
+          <tr><td>Loaded ω<sub>c</sub></td><td class="mono">ω<sub>c</sub>(loaded) = K·ω<sub>c</sub>, K=R<sub>L</sub>/(R+R<sub>L</sub>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /.grid-2 -->
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HOW TO THINK — PROFESSOR BLOCKS
+═══════════════════════════════════════════ -->
+<section class="section" id="how-to-think">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--purple-light);">🧠</div>
+    <div>
+      <div class="section-num">Professor's Guide</div>
+      <h2 class="section-title">How to Think Through AC Problems</h2>
+      <p class="section-desc">Mental models, problem-solving frameworks, and the professor's perspective on each topic.</p>
+    </div>
+  </div>
+
+  <!-- Universal 5-Step Flow -->
+  <div class="subsection-title">Universal 5-Step Problem-Solving Flow</div>
+  <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-sm);margin-bottom:24px;">
+    <div style="display:flex;gap:0;align-items:stretch;overflow-x:auto;padding-bottom:8px;">
+
+      <div style="flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 12px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:12px;">1</div>
+        <div style="font-weight:700;font-size:12px;color:var(--gray-900);margin-bottom:6px;">Identify & Convert</div>
+        <div style="font-size:11px;color:var(--gray-500);line-height:1.5;">Write all sources in cosine form. Express as phasors V<sub>m</sub>∠φ. Note the frequency ω.</div>
+        <div style="position:absolute;top:26px;right:-8px;color:var(--cyan);font-weight:700;font-size:14px;z-index:1;">›</div>
+      </div>
+
+      <div style="flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 12px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--purple-light);color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:12px;">2</div>
+        <div style="font-weight:700;font-size:12px;color:var(--gray-900);margin-bottom:6px;">Compute Z</div>
+        <div style="font-size:11px;color:var(--gray-500);line-height:1.5;">Z<sub>R</sub>=R, Z<sub>L</sub>=jωL, Z<sub>C</sub>=1/jωC. Combine series/parallel. Simplify the network.</div>
+        <div style="position:absolute;top:26px;right:-8px;color:var(--cyan);font-weight:700;font-size:14px;z-index:1;">›</div>
+      </div>
+
+      <div style="flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 12px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--cyan-light);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:12px;">3</div>
+        <div style="font-weight:700;font-size:12px;color:var(--gray-900);margin-bottom:6px;">Solve Circuit</div>
+        <div style="font-size:11px;color:var(--gray-500);line-height:1.5;">Apply KVL/KCL, dividers, NVM, MCM, Thevenin. Get V and I phasors at targets.</div>
+        <div style="position:absolute;top:26px;right:-8px;color:var(--cyan);font-weight:700;font-size:14px;z-index:1;">›</div>
+      </div>
+
+      <div style="flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 12px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--orange-light);color:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:12px;">4</div>
+        <div style="font-weight:700;font-size:12px;color:var(--gray-900);margin-bottom:6px;">Compute Power</div>
+        <div style="font-size:11px;color:var(--gray-500);line-height:1.5;">S=VI*, P=Re(S), Q=Im(S), pf=cosθ. Verify conservation: S<sub>src</sub>=ΣS<sub>loads</sub>.</div>
+        <div style="position:absolute;top:26px;right:-8px;color:var(--cyan);font-weight:700;font-size:14px;z-index:1;">›</div>
+      </div>
+
+      <div style="flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:12px;">5</div>
+        <div style="font-weight:700;font-size:12px;color:var(--gray-900);margin-bottom:6px;">Back to Time</div>
+        <div style="font-size:11px;color:var(--gray-500);line-height:1.5;">v(t)=V<sub>m</sub>cos(ωt+φ) if time-domain answer required. Only if explicitly asked.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- How to Think blocks -->
+  <div class="grid-2" style="gap:16px;">
+
+    <div class="card" style="border-left:4px solid var(--blue);">
+      <div class="card-body">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:8px;">🧠 How to Think — Phasors</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Think of phasors as frozen snapshots</div>
+        <div style="font-size:12px;color:var(--gray-700);line-height:1.7;">
+          A phasor V=V<sub>m</sub>∠φ is the time signal v(t)=V<sub>m</sub>cos(ωt+φ) with the rotating e<sup>jωt</sup> part "factored out." All signals at the same ω share the same rotation, so we can ignore it and just work with the amplitude+phase snapshot.<br><br>
+          <strong>Mental image:</strong> Everyone in the room is spinning at the same speed (ω). You take a photo — the relative positions (phases) are all you see. That photo is the phasor diagram.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div class="card-body">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin-bottom:8px;">🧠 How to Think — Complex Power</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">S is the "full story" of power</div>
+        <div style="font-size:12px;color:var(--gray-700);line-height:1.7;">
+          Real power P is what you pay for on your electricity bill — it does actual work (heat, rotation, light). Reactive power Q is the "wasted" oscillation between source and storage elements (L, C) — it costs transmission capacity but does no net work.<br><br>
+          <strong>Mental image:</strong> Ordering a pizza (|S|=apparent). You eat only part of it (P=real). The rest goes back to the kitchen and comes back (Q=reactive). The kitchen still had to prepare the full pizza!
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <div class="card-body">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--purple);margin-bottom:8px;">🧠 How to Think — Three-Phase</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Three-phase = DC-smooth power delivery</div>
+        <div style="font-size:12px;color:var(--gray-700);line-height:1.7;">
+          Single-phase power p(t) pulsates at 2ω — it goes to zero twice per cycle. Three-phase power P<sub>total</sub> is perfectly constant because when one phase dips, the other two rise to compensate. The math: cos²(θ)+cos²(θ−120°)+cos²(θ+120°) = 3/2 at all times.<br><br>
+          <strong>Why balanced matters:</strong> In a balanced Y-system, V<sub>N</sub>=0 exactly — so no current flows in the neutral wire. This lets us analyze just one phase and multiply by 3.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--orange);">
+      <div class="card-body">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:8px;">🧠 How to Think — Filters</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Filters exploit Z's frequency-dependence</div>
+        <div style="font-size:12px;color:var(--gray-700);line-height:1.7;">
+          Z<sub>C</sub>=1/jωC → high at low ω, low at high ω. Z<sub>L</sub>=jωL → low at low ω, high at high ω. A voltage divider built from these creates a frequency-selective ratio.<br><br>
+          <strong>The key insight:</strong> H(jω) = Z<sub>out</sub>/(Z<sub>out</sub>+Z<sub>series</sub>). Choose which element goes "out" and which is "series" to decide if you pass or block each frequency. Same components, different terminal → different filter type.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.grid-2 -->
+
+  <!-- Problem Type Decision Tree -->
+  <div class="subsection-title">Problem Type Decision Guide</div>
+  <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-sm);">
+    <div class="grid-3" style="gap:20px;">
+      <div style="border-left:3px solid var(--blue);padding-left:18px;">
+        <div class="badge badge-blue" style="margin-bottom:12px;">Find V or I?</div>
+        <ul class="rule-list">
+          <li>Single loop → Ohm's law V=IZ + KVL</li>
+          <li>Multiple loops → Mesh Current Method</li>
+          <li>Multiple nodes → Node Voltage Method</li>
+          <li>Series-parallel → Simplify Z, then divide</li>
+          <li>Dependent sources → NVM or MCM with extra eq.</li>
+        </ul>
+      </div>
+      <div style="border-left:3px solid var(--green);padding-left:18px;">
+        <div class="badge badge-green" style="margin-bottom:12px;">Find Power?</div>
+        <ul class="rule-list">
+          <li>Find V and I phasors first</li>
+          <li>S = V·I* → P=Re(S), Q=Im(S)</li>
+          <li>Know Z? Use S = |I|²Z or |V|²/Z*</li>
+          <li>Know pf? S=P/pf, Q=P·tanθ</li>
+          <li>Verify: S<sub>source</sub> = ΣS<sub>loads</sub> ✓</li>
+        </ul>
+      </div>
+      <div style="border-left:3px solid var(--orange);padding-left:18px;">
+        <div class="badge badge-orange" style="margin-bottom:12px;">Design a Filter?</div>
+        <ul class="rule-list">
+          <li>Know ω<sub>c</sub>? → find L or C from formula</li>
+          <li>LPF/HPF: ω<sub>c</sub>=R/L or 1/RC</li>
+          <li>BPF/BSF: need ω<sub>o</sub> and β → find L,C,R</li>
+          <li>Given Q and ω<sub>o</sub> → β=ω<sub>o</sub>/Q → R=βL</li>
+          <li>Check loading effect if R<sub>L</sub> present</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EXAM TIPS
+═══════════════════════════════════════════ -->
+<section class="section" id="exam-tips" style="padding-bottom:48px;">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--red-light);">📝</div>
+    <div>
+      <div class="section-num">Exam Preparation</div>
+      <h2 class="section-title">Exam Tips & Common Mistakes</h2>
+      <p class="section-desc">The most frequently lost marks — know these before walking in.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 1 — Peak vs RMS (Most Common)</div>
+      <div class="mistake-body">If a problem gives V<sub>m</sub>=10V and asks for power: convert FIRST. P=V<sub>rms</sub>²/R not V<sub>m</sub>²/R. The ratio is 2:1. This single error accounts for ~30% of power calculation mistakes in exams.</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 2 — Conjugate in S=VI*</div>
+      <div class="mistake-body">S = V·I* NOT V·I. If you forget the *, P and Q will have wrong signs. Lagging loads will appear as leading and vice versa. The * is not optional — it's definitional.</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 3 — Superposition + Different ω</div>
+      <div class="mistake-body">Sources with DIFFERENT frequencies cannot be added as phasors. You MUST go back to time domain for each source separately, then add v₁(t)+v₂(t). This is the most conceptual trap in Chapter 9.</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 4 — 3-Phase: Which V<sub>TH</sub>?</div>
+      <div class="mistake-body">In 3-phase problems, always clarify: is the given voltage V<sub>line</sub> or V<sub>phase</sub>? V<sub>L</sub>=√3·V<sub>φ</sub>. Use single-phase equivalent circuit with V<sub>phase</sub>, NOT V<sub>line</sub>. Getting this wrong scales all answers by √3.</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 5 — Filter Output Terminal</div>
+      <div class="mistake-body">Same RC circuit: output across C → LPF. Output across R → HPF. Students often set up the correct circuit but measure from the wrong node. Always re-read which element the output is across.</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-label">⚠️ Tip 6 — MPT: Amplitude or RMS?</div>
+      <div class="mistake-body">P<sub>max</sub>=|V<sub>TH</sub>|²/(8R<sub>TH</sub>) when V<sub>TH</sub> is peak amplitude. P<sub>max</sub>=|V<sub>TH</sub>|²/(4R<sub>TH</sub>) when V<sub>TH</sub> is rms. Check the problem statement carefully! Factor of 2 difference.</div>
+    </div>
+  </div>
+
+  <!-- Exam strategies -->
+  <div class="subsection-title">Positive Exam Strategies</div>
+  <div class="grid-3" style="gap:14px;">
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Conservation Check</div>
+      <div class="insight-body">After finding P and Q for all elements, verify: ΣP<sub>sources</sub> = ΣP<sub>loads</sub> and ΣQ<sub>sources</sub> = ΣQ<sub>loads</sub>. This catches almost every arithmetic error for free.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Limiting Cases</div>
+      <div class="insight-body">For filter problems: always check ω=0 and ω=∞ behavior first. At DC: L=short, C=open. At HF: L=open, C=short. These quick checks tell you immediately what type of filter it is.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Angle Tracking</div>
+      <div class="insight-body">Keep a running total of angles when doing phasor arithmetic. Multiplication adds, division subtracts. For Z = jωL: angle = +90°. For 1/jωC: angle = −90°. Track angles separately from magnitudes.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Thevenin First</div>
+      <div class="insight-body">If asked about a load (power, current, MPT): always find V<sub>TH</sub> and Z<sub>TH</sub> first. This reduces any complex network to a simple two-element circuit. Saves massive calculation.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Per-Phase for 3-Phase</div>
+      <div class="insight-body">For ANY balanced 3-phase problem: draw one-phase equivalent, solve for V<sub>AN</sub> and I<sub>aA</sub>, then rotate by ±120° for other phases. Never try to solve all three phases simultaneously.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-label">💡 Strategy — Q Factor Intuition</div>
+      <div class="insight-body">High Q (>10) → very narrow filter, sharp peak, ω<sub>c1</sub>≈ω<sub>c2</sub>≈ω<sub>o</sub>±β/2. Low Q (<1) → very broad, flat response. Q=1 is the boundary between "selective" and "broad." Use this to sanity-check filter designs.</div>
+    </div>
+  </div>
+
+  <!-- Final dark summary with all key formulas -->
+  <div class="dark-banner" style="margin-top:32px;">
+    <div style="position:relative;z-index:1;">
+      <div class="dark-banner-title">📋 Complete Formula Quick-Access</div>
+      <div class="dark-banner-body" style="margin-bottom:20px;">The 20 formulas you MUST know for the final exam — no derivation needed, just recognition and correct application.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">Sinusoidal</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">v(t) = Vmcos(ωt+φ)</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">Vrms = Vm/√2</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--cyan);">ω = 2πf = 2π/T</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">Impedance</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#c4b5fd);">V = I·Z</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#c4b5fd;">ZL = jωL</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#c4b5fd;">ZC = 1/jωC</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">Power</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#6ee7b7;">S = VI* = P+jQ</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#6ee7b7;">P = Vrms·Irms·cosθ</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#6ee7b7;">pf = cosθ = P/|S|</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">MPT</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fcd34d;">ZL = ZTH*</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fcd34d;">Pmax=|VTH|²/8RTH</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fcd34d;">RL=√(RTH²+(XL+XTH)²)</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">3-Phase</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#f9a8d4;">VL=√3·Vφ∠+30°</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#f9a8d4;">PT=√3·VL·IL·cosθ</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#f9a8d4;">ZY = ZΔ/3</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:12px;">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:6px;">Filters</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fb923c;">ωc=1/RC or R/L</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fb923c;">ωo=1/√LC</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fb923c;">Q=ωo/β, β=R/L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WORKED EXAMPLES — ALL 4 CHAPTERS
+═══════════════════════════════════════════ -->
+<section class="section" id="examples">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--blue-light);">✏️</div>
+    <div>
+      <div class="section-num">Solved Examples</div>
+      <h2 class="section-title">Worked Examples — Step by Step</h2>
+      <p class="section-desc">Key exam-style examples from all lectures with annotated solution steps.</p>
+    </div>
+  </div>
+
+  <!-- Example 9 Phasor Operations -->
+  <div class="subsection-title">Ch.9 — Phasor Operations</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--blue),var(--blue-mid));"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--blue-xlt);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;">
+            v₁(t) = −60cos(ωt+50°) V<br>
+            v₂(t) = 12sin(ωt−10°) V<br>
+            Find: phase shift, v₁+v₂, v₁/v₂
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--blue);">Convert to cos∠φ:</strong><br>
+            V₁ = 60cos(ωt+50°−180°) = <span style="font-family:var(--font-mono);color:var(--blue);font-weight:700;">60∠−130°</span> = −38.57−j45.96 V<br>
+            V₂ = 12cos(ωt−10°−90°) = <span style="font-family:var(--font-mono);color:var(--blue);font-weight:700;">12∠−100°</span> = −2.08−j11.82 V<br>
+            <strong style="color:var(--green);">Answers:</strong><br>
+            Phase shift: −130°−(−100°) = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">−30° (V₁ lags V₂)</span><br>
+            V₁+V₂ = −40.65−j57.78 = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">71.1∠−125.4°</span><br>
+            V₁/V₂ = 60∠−130° / 12∠−100° = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">5∠−30°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 9-3 Parallel RLC -->
+  <div class="subsection-title">Ch.9 — Parallel RLC (Admittance Method)</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--cyan),#0284c7);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--cyan-xlt);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;">
+            iS(t)=8cos(200,000t) A<br>
+            ω=200,000 rad/s<br>
+            10Ω ‖ (6+j8)Ω ‖ (−j5)Ω<br>
+            Find: v, i₁, i₂, i₃
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--cyan);">Compute reactances:</strong><br>
+            XL=ωL=8Ω → Z₂=6+j8Ω &nbsp;|&nbsp; XC=1/ωC=5Ω → Z₃=−j5Ω<br>
+            <strong style="color:var(--cyan);">Admittances:</strong><br>
+            Y₁=0.1, Y₂=0.06−j0.08, Y₃=j0.2<br>
+            Yeq=0.16+j0.12=0.2∠36.87° → Zeq=5∠−36.87°<br>
+            <strong style="color:var(--green);">Results:</strong><br>
+            V = ZeqIS = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">40∠−36.87° V</span><br>
+            I₁=4∠−36.87°A, I₂=4∠−90°A, I₃=8∠53.13°A ✓ Sum=8∠0°
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 10-1 -->
+  <div class="subsection-title">Ch.10 Example 10-1 — Complete Power Analysis</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--green),#059669);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--green-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#065f46;">
+            VS=250∠0° V (rms)<br>
+            Zline=1+j4 Ω<br>
+            Zload=39+j26 Ω<br>
+            Ztot=40+j30=50∠36.87°<br>
+            Find: IL, VL, P&Q all elements
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--green);">(a) IL = VS/Ztot:</strong>
+            <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">5∠−36.87° = 4−j3 A</span><br>
+            VL=(39+j26)(4−j3) = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">234.36∠−3.18° V</span><br>
+            <strong style="color:var(--green);">(b) SL = VLIL*:</strong>
+            (234−j13)(4+j3) = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">975+j650 VA</span><br>
+            <strong style="color:var(--green);">(c) Sline = |I|²Zline:</strong>
+            25(1+j4) = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">25+j100 VA</span><br>
+            <strong style="color:var(--green);">(d) SS = −(Sline+SL):</strong>
+            <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">−(1000+j750) VA ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 10-2 -->
+  <div class="subsection-title">Ch.10 Example 10-2 — Source Voltage from Complex Loads</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,#064e3b,var(--green));"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--green-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#065f46;">
+            VL=200∠0° V (rms)<br>
+            Zline=j1 Ω<br>
+            L1: 15kVA @ pf=0.6 lag<br>
+            L2: 6kVA @ pf=0.8 lead<br>
+            Find: VS
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--green);">Decompose loads (P=|S|cosθ, Q=|S|sinθ):</strong><br>
+            SL1=9+j12 kVA &nbsp;|&nbsp; SL2=4.8−j3.6 kVA<br>
+            SLT=13.8+j8.4 kVA<br>
+            <strong style="color:var(--green);">Use S=VL·IS*:</strong><br>
+            IS*=SLT/VL=(13.8+j8.4)×10³/200=69+j42 A<br>
+            IS=69−j42 A<br>
+            <strong style="color:var(--green);">VS=IS·Zline+VL:</strong><br>
+            (69−j42)(j1)+200=242+j69 = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">251.64∠15.91° V</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 10-3 MPT -->
+  <div class="subsection-title">Ch.10 Example 10-3 — Maximum Power Transfer</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--orange),#d97706);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--orange-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#92400e;">
+            VS=20∠0° V<br>
+            After source transformation:<br>
+            16∠0° V, 4Ω, j3Ω, −j6Ω<br>
+            Find: ZL for MPT and Pmax
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--orange);">VTH (voltage divider across −j6):</strong><br>
+            VTH=16∠0°×(−j6)/(4+j3−j6)=19.2∠−53.13°<br>
+            =11.52−j15.36 V<br>
+            <strong style="color:var(--orange);">ZTH (kill source, find impedance):</strong><br>
+            ZTH=(4+j3)(−j6)/(4+j3−j6) = 5.76−j1.68 Ω<br>
+            <strong style="color:var(--green);">Results:</strong><br>
+            ZL=ZTH* = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">5.76+j1.68 Ω</span><br>
+            Pmax=|19.2|²/(8×5.76) = <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">8 W</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 10-4 Restricted MPT -->
+  <div class="subsection-title">Ch.10 Example 10-4 — Restricted MPT</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,#7c2d12,var(--orange));"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--orange-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#92400e;">
+            VS=10∠0° V (rms)<br>
+            ZTH=3+j4 kΩ<br>
+            (a) Full MPT<br>
+            (b) RL∈[0,4kΩ], XC∈[0,−2kΩ]
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--orange);">(a) Unrestricted:</strong><br>
+            ZL=ZTH*= <span style="font-family:var(--font-mono);font-weight:700;color:var(--blue);">3−j4 kΩ</span> &nbsp;|&nbsp;
+            Pmax=(10)²/(4×3)= <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">8.33 mW</span><br>
+            <strong style="color:var(--orange);">(b) Restricted (XL clipped to −2kΩ):</strong><br>
+            RL=√(3000²+(−2000+4000)²)=3605.55 Ω<br>
+            IL=10/(6605.5+j2000)=1.4489∠−16.85° mA<br>
+            PL=|IL|²RL= <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">7.57 mW</span> (91% of Pmax — great!)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 11-1 -->
+  <div class="subsection-title">Ch.11 Example 11-1 — Balanced Y-Y Analysis</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--purple),#9333ea);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--purple-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#4c1d95;">
+            VAN=2400∠0° V (ref)<br>
+            Zload=16+j12 Ω/φ<br>
+            Zline=0.1+j0.8 Ω/φ<br>
+            Zg=0.02+j0.16 Ω/φ<br>
+            Sequence: −ve (acb)<br>
+            Find: IaA, Vab, Va'n
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution (Single-Phase Equivalent)</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--purple);">(a) IaA = VAN/Zload:</strong><br>
+            2400∠0°/(16+j12) = 2400/20∠36.87° =
+            <span style="font-family:var(--font-mono);background:var(--purple-light);padding:2px 6px;border-radius:4px;color:#4c1d95;font-weight:700;">120∠−36.87° A</span><br>
+            Neg. seq: IbB=120∠+83.13°, IcC=120∠−156.87°<br>
+            <strong style="color:var(--purple);">(b) Van = IaA×(Zline+Zload):</strong><br>
+            = 120∠−36.87°×20.569∠38.48° = 2468.16∠1.61° V<br>
+            Vab=Van×(√3∠−30°) = <span style="font-family:var(--font-mono);background:var(--purple-light);padding:2px 6px;border-radius:4px;color:#4c1d95;font-weight:700;">4275∠−28.38° V</span><br>
+            <strong style="color:var(--purple);">(c) Va'n = IaA×(Zg+Zline+Zload):</strong><br>
+            <span style="font-family:var(--font-mono);background:var(--purple-light);padding:2px 6px;border-radius:4px;color:#4c1d95;font-weight:700;">2482.05∠1.93° V</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 11-3 -->
+  <div class="subsection-title">Ch.11 Example 11-3 — 3-Phase Power from Load Data</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,#4c1d95,var(--purple));"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--purple-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#4c1d95;">
+            Load: 480kW @ pf=0.8 lag<br>
+            VL=600V at load<br>
+            Zline=0.005+j0.025 Ω/φ<br>
+            Find: IL, Vsource, pfS
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--purple);">Per-phase: VAN=600/√3=346.41∠0° V</strong><br>
+            SL/φ=(160+j120) kVA (pf=0.8 lag → sinθ=0.6)<br>
+            <strong style="color:var(--purple);">IS*=SL/φ / VAN:</strong><br>
+            =(160+j120)×10³/346.41=577.35∠36.87° A<br>
+            IaA= <span style="font-family:var(--font-mono);background:var(--purple-light);padding:2px 6px;border-radius:4px;color:#4c1d95;font-weight:700;">577.35∠−36.87° A</span><br>
+            <strong style="color:var(--purple);">Van=VAN+Zline·IaA:</strong><br>
+            =357.51∠1.57° V → |Vab|=√3×357.51=
+            <span style="font-family:var(--font-mono);background:var(--purple-light);padding:2px 6px;border-radius:4px;color:#4c1d95;font-weight:700;">619.23 V</span><br>
+            SS/φ=Sline/φ+SL/φ=206.41∠38.44° kVA →
+            <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">pfS=0.783 lag</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 14-1 -->
+  <div class="subsection-title">Ch.14 Example 14-1 — RL LPF Design</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,var(--orange),#ea580c);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--orange-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#92400e;">
+            RL LPF, fc=2 kHz<br>
+            R=5 kΩ<br>
+            Find: L, |H|, θ at<br>
+            0.5 kHz and 50 kHz
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--orange);">Find L:</strong><br>
+            ωc=2π×2000=12566 rad/s &nbsp;|&nbsp;
+            L=R/ωc=5000/12566= <span style="font-family:var(--font-mono);font-weight:700;color:var(--orange);">0.398 H ≈ 0.4 H</span><br>
+            <strong style="color:var(--orange);">|H(jω)|=（R/L）/√(ω²+(R/L)²), θ=−tan⁻¹(ωL/R):</strong><br>
+            At 0.5 kHz (below cutoff):
+            <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">|H|=0.97, θ=−14.1°</span><br>
+            At 50 kHz (above cutoff):
+            <span style="font-family:var(--font-mono);background:var(--red-light);padding:2px 6px;border-radius:4px;color:#991b1b;font-weight:700;">|H|=0.04, θ=−87.7°</span><br>
+            100× frequency increase → 25× |H| drop. Filter working!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 14-6 BSF -->
+  <div class="subsection-title">Ch.14 Example 14-6 — Band Stop Filter Design</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-top-bar" style="background:linear-gradient(90deg,#7c2d12,#ea580c);"></div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div class="formula-label">Given</div>
+          <div style="font-family:var(--font-mono);font-size:11px;background:var(--orange-light);padding:10px 14px;border-radius:var(--radius-sm);line-height:2.2;color:#92400e;">
+            BSF: β=250 Hz<br>
+            fo=750 Hz<br>
+            C=100 nF<br>
+            Find: R, L, fc1, fc2, Q
+          </div>
+        </div>
+        <div style="flex:2;min-width:280px;">
+          <div class="formula-label">Solution</div>
+          <div style="font-size:12px;color:var(--gray-700);line-height:2.0;">
+            <strong style="color:var(--orange);">L from ωo=1/√LC:</strong><br>
+            L=1/(ωo²C)=1/((2π×750)²×100n)=
+            <span style="font-family:var(--font-mono);font-weight:700;color:var(--orange);">450 mH</span><br>
+            <strong style="color:var(--orange);">R from β=R/L:</strong><br>
+            R=β×L=(2π×250)×0.45=
+            <span style="font-family:var(--font-mono);font-weight:700;color:var(--orange);">707 Ω</span><br>
+            <strong style="color:var(--orange);">Cutoff freqs ωc1,2=±β/2+√((β/2)²+ωo²):</strong><br>
+            fc1=635 Hz, fc2=885 Hz<br>
+            Q=fo/β=750/250= <span style="font-family:var(--font-mono);background:var(--green-light);padding:2px 6px;border-radius:4px;color:#065f46;font-weight:700;">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VISUAL DIAGRAMS
+═══════════════════════════════════════════ -->
+<section class="section" id="visuals">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--gray-100);">📐</div>
+    <div>
+      <div class="section-num">Visual Reference</div>
+      <h2 class="section-title">Phasor Diagrams & Filter Response Curves</h2>
+      <p class="section-desc">Visual representations of key relationships — study until instinctive.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+
+    <!-- Phasor Diagram SVG -->
+    <div class="phasor-visual">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Phasor Diagram — Complex Plane</div>
+      <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ac" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#06B6D4"/></marker>
+          <marker id="ap" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7C3AED"/></marker>
+          <marker id="ag" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10B981"/></marker>
+          <marker id="ao" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F59E0B"/></marker>
+        </defs>
+        <line x1="30" y1="115" x2="330" y2="115" stroke="#475569" stroke-width="1.5"/>
+        <line x1="180" y1="15" x2="180" y2="215" stroke="#475569" stroke-width="1.5"/>
+        <text x="318" y="130" fill="#64748b" font-size="11" font-family="JetBrains Mono">Re</text>
+        <text x="183" y="22" fill="#64748b" font-size="11" font-family="JetBrains Mono">+jIm</text>
+        <!-- V phasor at 30° -->
+        <line x1="180" y1="115" x2="292" y2="59" stroke="#06B6D4" stroke-width="2.5" marker-end="url(#ac)"/>
+        <text x="296" y="56" fill="#06B6D4" font-size="11" font-weight="700" font-family="JetBrains Mono">V∠30°</text>
+        <!-- I phasor at -20° -->
+        <line x1="180" y1="115" x2="278" y2="132" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#ap)"/>
+        <text x="282" y="140" fill="#7C3AED" font-size="11" font-weight="700" font-family="JetBrains Mono">I∠-20°</text>
+        <!-- X component -->
+        <line x1="180" y1="115" x2="292" y2="115" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="225" y="130" fill="#10B981" font-size="10" font-family="JetBrains Mono">Vm cosφ</text>
+        <!-- Y component -->
+        <line x1="292" y1="59" x2="292" y2="115" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="295" y="90" fill="#F59E0B" font-size="10" font-family="JetBrains Mono">Vm sinφ</text>
+        <!-- Angle arc for V -->
+        <path d="M210,115 A30,30 0 0,0 206,96" fill="none" stroke="#06B6D4" stroke-width="1.5"/>
+        <text x="212" y="108" fill="#06B6D4" font-size="10" font-family="JetBrains Mono">30°</text>
+        <!-- θ arc between V and I -->
+        <path d="M204,115 A24,24 0 0,1 200,126" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="206" y="130" fill="#F59E0B" font-size="10" font-family="JetBrains Mono">θ=50°</text>
+        <text x="30" y="200" fill="rgba(255,255,255,.35)" font-size="9" font-family="Space Grotesk">V leads I by 50° → Inductive load → lagging pf → Q&gt;0</text>
+      </svg>
+    </div>
+
+    <!-- Power Triangle SVG -->
+    <div class="phasor-visual">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Power Triangle — S, P, Q Relationship</div>
+      <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="mp" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#10B981"/></marker>
+          <marker id="mq" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7C3AED"/></marker>
+          <marker id="ms" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#F59E0B"/></marker>
+        </defs>
+        <polygon points="40,180 270,180 270,70" fill="rgba(30,58,138,.18)" stroke="#334155" stroke-width="1"/>
+        <!-- P -->
+        <line x1="42" y1="183" x2="268" y2="183" stroke="#10B981" stroke-width="2.5" marker-end="url(#mp)"/>
+        <text x="145" y="200" fill="#10B981" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">P (Watts)</text>
+        <text x="145" y="213" fill="#10B981" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Vrms·Irms·cosθ</text>
+        <!-- Q -->
+        <line x1="273" y1="177" x2="273" y2="73" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#mq)"/>
+        <text x="308" y="130" fill="#7C3AED" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">Q (VAR)</text>
+        <text x="308" y="143" fill="#7C3AED" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Vrms·Irms·sinθ</text>
+        <!-- S -->
+        <line x1="43" y1="177" x2="268" y2="73" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#ms)"/>
+        <text x="140" y="115" fill="#F59E0B" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-25,140,115)" font-family="JetBrains Mono">|S| (VA)</text>
+        <!-- θ angle -->
+        <path d="M72,180 A32,32 0 0,0 63,153" fill="none" stroke="#06B6D4" stroke-width="1.5"/>
+        <text x="78" y="168" fill="#06B6D4" font-size="11" font-family="JetBrains Mono">θ</text>
+        <text x="40" y="40" fill="#64748b" font-size="10" font-family="JetBrains Mono">|S|²=P²+Q²</text>
+        <text x="40" y="55" fill="#64748b" font-size="10" font-family="JetBrains Mono">S=P+jQ=VI*</text>
+        <text x="75" y="155" fill="#06B6D4" font-size="10" font-family="JetBrains Mono">pf=cosθ</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Phase sequence + Filter curves row -->
+  <div class="grid-2" style="gap:20px;">
+
+    <!-- Phase sequence SVG -->
+    <div class="phasor-visual">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Positive Sequence (abc) — Balanced Phase Voltages</div>
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ra" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ef4444"/></marker>
+          <marker id="rb" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/></marker>
+          <marker id="rc" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981"/></marker>
+        </defs>
+        <line x1="10" y1="100" x2="290" y2="100" stroke="#1e293b" stroke-width="1"/>
+        <line x1="150" y1="10" x2="150" y2="190" stroke="#1e293b" stroke-width="1"/>
+        <!-- Va at 0° -->
+        <line x1="150" y1="100" x2="238" y2="100" stroke="#ef4444" stroke-width="2.5" marker-end="url(#ra)"/>
+        <text x="242" y="104" fill="#ef4444" font-size="11" font-weight="700" font-family="JetBrains Mono">Va∠0°</text>
+        <!-- Vb at -120° -->
+        <line x1="150" y1="100" x2="106" y2="176" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#rb)"/>
+        <text x="56" y="182" fill="#3b82f6" font-size="11" font-weight="700" font-family="JetBrains Mono">Vb∠-120°</text>
+        <!-- Vc at +120° -->
+        <line x1="150" y1="100" x2="106" y2="24" stroke="#10b981" stroke-width="2.5" marker-end="url(#rc)"/>
+        <text x="56" y="22" fill="#10b981" font-size="11" font-weight="700" font-family="JetBrains Mono">Vc∠+120°</text>
+        <!-- 120° annotation -->
+        <path d="M188,100 A38,38 0 0,1 169,133" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="190" y="126" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">120°</text>
+        <text x="150" y="16" fill="rgba(255,255,255,.3)" font-size="9" text-anchor="middle" font-family="Space Grotesk">Va+Vb+Vc = 0 (balanced)</text>
+        <text x="150" y="195" fill="rgba(255,255,255,.3)" font-size="9" text-anchor="middle" font-family="Space Grotesk">Vline = √3·Vphase ∠+30°</text>
+      </svg>
+    </div>
+
+    <!-- Filter response curves SVG -->
+    <div class="phasor-visual">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Filter Frequency Response — All 4 Types</div>
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <line x1="28" y1="158" x2="285" y2="158" stroke="#475569" stroke-width="1.5"/>
+        <line x1="28" y1="18" x2="28" y2="163" stroke="#475569" stroke-width="1.5"/>
+        <text x="288" y="162" fill="#64748b" font-size="9" font-family="JetBrains Mono">ω</text>
+        <text x="30" y="15" fill="#64748b" font-size="9" font-family="JetBrains Mono">|H|</text>
+        <text x="20" y="32" fill="#64748b" font-size="8" font-family="JetBrains Mono">1</text>
+        <line x1="26" y1="30" x2="31" y2="30" stroke="#475569" stroke-width="1"/>
+        <!-- 0.707 line -->
+        <line x1="28" y1="72" x2="285" y2="72" stroke="#334155" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="30" y="69" fill="#64748b" font-size="8" font-family="JetBrains Mono">0.707</text>
+        <!-- LPF (blue) -->
+        <path d="M28,30 C60,31 85,40 105,60 C130,85 155,130 200,148 C230,153 260,156 285,157" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="32" y="26" fill="#3b82f6" font-size="10" font-weight="700" font-family="JetBrains Mono">LPF</text>
+        <!-- HPF (purple) -->
+        <path d="M28,157 C55,156 80,152 105,142 C135,125 160,80 190,48 C215,32 250,31 285,30" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="258" y="26" fill="#7c3aed" font-size="10" font-weight="700" font-family="JetBrains Mono">HPF</text>
+        <!-- BPF (green) -->
+        <path d="M28,154 C50,150 80,140 105,125 C125,105 145,65 158,30 C168,65 182,105 200,130 C220,148 250,153 285,155" fill="none" stroke="#10b981" stroke-width="2.5"/>
+        <text x="145" y="17" fill="#10b981" font-size="10" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">BPF</text>
+        <!-- BSF (orange) -->
+        <path d="M28,30 C55,31 80,35 105,45 C125,60 140,100 158,155 C168,100 182,60 200,46 C220,36 250,31 285,30" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="230" y="50" fill="#f59e0b" font-size="10" font-weight="700" font-family="JetBrains Mono">BSF</text>
+        <!-- ωo marker -->
+        <line x1="158" y1="155" x2="158" y2="162" stroke="#10b981" stroke-width="1.5"/>
+        <text x="150" y="173" fill="#10b981" font-size="8" font-family="JetBrains Mono">ωo</text>
+        <!-- ωc markers -->
+        <line x1="112" y1="155" x2="112" y2="162" stroke="#94a3b8" stroke-width="1"/>
+        <text x="104" y="173" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">ωc1</text>
+        <line x1="200" y1="155" x2="200" y2="162" stroke="#94a3b8" stroke-width="1"/>
+        <text x="192" y="173" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">ωc2</text>
+        <text x="158" y="190" fill="rgba(255,255,255,.3)" font-size="8" text-anchor="middle" font-family="Space Grotesk">ωo=√(ωc1·ωc2), β=ωc2−ωc1, Q=ωo/β</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EXTENDED FLASHCARDS
+═══════════════════════════════════════════ -->
+<section class="section" id="flashcards-extended" style="padding-bottom:60px;">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--gray-100);">🃏</div>
+    <div>
+      <div class="section-num">Extended Flashcards</div>
+      <h2 class="section-title">Advanced Cards — Deep Concepts &amp; Exam Traps</h2>
+      <p class="section-desc">Harder cards covering worked examples, tricky exam scenarios, and advanced methods.</p>
+    </div>
+  </div>
+
+  <div class="flashcard-filter-bar">
+    <button class="fc-filter-btn active" data-category="all">All</button>
+    <button class="fc-filter-btn" data-category="methods">Methods</button>
+    <button class="fc-filter-btn" data-category="3phase">3-Phase</button>
+    <button class="fc-filter-btn" data-category="filters">Filters</button>
+    <button class="fc-filter-btn" data-category="power">Power</button>
+    <button class="fc-filter-btn" data-category="exam">Exam Traps</button>
+  </div>
+
+  <div class="flashcard-grid">
+
+    <div class="flashcard fc-blue" data-category="methods">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-blue">Methods</div>
+          <div class="flashcard-q">What is a supernode in NVM and when do you create one?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V-source between 2 non-ref nodes</div>
+          <div class="flashcard-answer">A voltage source connecting two non-reference nodes has unknown current. Form a supernode: write KCL for the combined outer boundary + constraint V₁−V₂=V<sub>source</sub>. Eliminates the unknown branch current.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-blue" data-category="methods">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-blue">Methods</div>
+          <div class="flashcard-q">What is a supermesh in MCM and why is it needed?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">I-source shared by 2 adjacent meshes</div>
+          <div class="flashcard-answer">A current source between two meshes has an unknown voltage across it. Bypass it: write KVL around both meshes combined (the supermesh) + add constraint I₁−I₂=I<sub>source</sub>.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-cyan" data-category="methods">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-cyan">Thevenin</div>
+          <div class="flashcard-q">How do you find Z<sub>TH</sub> with dependent sources present?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>TH</sub> = V<sub>T</sub> / I<sub>T</sub></div>
+          <div class="flashcard-answer">Kill independent sources only. Apply test source V<sub>T</sub> at terminals, find I<sub>T</sub>. Z<sub>TH</sub>=V<sub>T</sub>/I<sub>T</sub>. Cannot simply "look in" — dependent sources change Z based on circuit conditions.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">In abc (+ve) sequence, V<sub>AN</sub>=230∠0°. Find V<sub>AB</sub>.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V<sub>AB</sub> = √3×230∠+30° = 398.4∠30° V</div>
+          <div class="flashcard-answer">V<sub>L</sub>=√3·V<sub>φ</sub> and line leads phase by 30° for abc sequence. V<sub>BC</sub>=398.4∠−90°, V<sub>CA</sub>=398.4∠+150°. For acb (neg. seq): use −30° instead.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">Δ-load: Z<sub>Δ</sub>=120+j90 Ω. Equivalent Y-load per phase?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">Z<sub>Y</sub> = (120+j90)/3 = 40+j30 Ω</div>
+          <div class="flashcard-answer">Divide each arm by 3: Z<sub>Y</sub>=Z<sub>Δ</sub>/3. Magnitude: |Z<sub>Δ</sub>|=150Ω → |Z<sub>Y</sub>|=50Ω. Angle unchanged: tan⁻¹(90/120)=36.87°. Now use Y-equivalent in single-phase circuit.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-orange" data-category="3phase">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-orange">3-Phase</div>
+          <div class="flashcard-q">Why is 3-phase power P<sub>T</sub> constant (not pulsating)?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">p<sub>A</sub>+p<sub>B</sub>+p<sub>C</sub> = 3P = constant</div>
+          <div class="flashcard-answer">cos²θ + cos²(θ−120°) + cos²(θ+120°) = 3/2 for all θ. When one phase dips, the other two rise to compensate. No zero crossings → smooth torque in motors, no vibration.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="filters">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Filters</div>
+          <div class="flashcard-q">BPF: f<sub>o</sub>=1kHz, Q=5. Find β, f<sub>c1</sub>, f<sub>c2</sub> approximately.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">β=200Hz, f<sub>c1</sub>≈900Hz, f<sub>c2</sub>≈1100Hz</div>
+          <div class="flashcard-answer">β=f<sub>o</sub>/Q=1000/5=200 Hz. For high Q: f<sub>c1,2</sub>≈f<sub>o</sub>±β/2. Exact: f<sub>c1,2</sub>=−β/2±√((β/2)²+f<sub>o</sub>²). Check: geometric mean=√(900×1100)=995≈1000 ✓</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="filters">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Filters</div>
+          <div class="flashcard-q">Adding load R<sub>L</sub> to an RL HPF — what changes?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">K=R<sub>L</sub>/(R+R<sub>L</sub>), ω<sub>c</sub>→K·R/L</div>
+          <div class="flashcard-answer">Two effects: (1) Passband magnitude drops by K — less than 1. (2) Cutoff frequency shifts lower by factor K. Both degrade filter. For ideal: R<sub>L</sub>≫R so K≈1. Use op-amp buffer for isolation.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">S=1000+j750 VA. Find P, Q, |S|, pf, and classify the load.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">P=1000W, Q=750VAR, |S|=1250VA, pf=0.8 lag</div>
+          <div class="flashcard-answer">|S|=√(1000²+750²)=1250VA. pf=1000/1250=0.8. θ=tan⁻¹(750/1000)=36.87°. Q&gt;0 → inductive → LAGGING. Also: Z angle = +36.87° (more inductive than resistive).</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-green" data-category="power">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-green">Power</div>
+          <div class="flashcard-q">S₁=9+j12 kVA, S₂=4.8−j3.6 kVA. Find S<sub>total</sub> and pf.</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">S<sub>T</sub>=13.8+j8.4 kVA, pf=0.854 lag</div>
+          <div class="flashcard-answer">Add real parts: 9+4.8=13.8 kW. Add reactive: 12−3.6=+8.4 kVAR. |S<sub>T</sub>|=√(13.8²+8.4²)=16.16 kVA. pf=13.8/16.16=0.854 lag. Load 2 partially compensates Load 1's Q.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="exam">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Exam Trap</div>
+          <div class="flashcard-q">v(t)=−10cos(ωt+30°). What phasor? What's the trap?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V = 10∠(30°−180°) = 10∠−150°</div>
+          <div class="flashcard-answer">NOT 10∠30°! The minus sign adds ±180° to the phase. −cos(ωt+30°)=cos(ωt+30°−180°)=cos(ωt−150°). Writing 10∠30° is a 180° phase error — the most common phasor mistake.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="exam">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Exam Trap</div>
+          <div class="flashcard-q">Z<sub>TH</sub>=3+j4 Ω, Z<sub>L</sub>=5∠53.13°. Is this MPT? What's wrong?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">No! Need Z<sub>L</sub>=3−j4=5∠−53.13°</div>
+          <div class="flashcard-answer">Z<sub>L</sub>=5∠53.13°=3+j4=Z<sub>TH</sub> itself — not the conjugate! MPT needs Z<sub>L</sub>=Z<sub>TH</sub>*=3−j4. Trap: 5∠53.13° looks like "magnitude of Z<sub>TH</sub>" but it equals Z<sub>TH</sub>, not Z<sub>TH</sub>*.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="exam">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Exam Trap</div>
+          <div class="flashcard-q">3-phase: V<sub>line</sub>=400V given. What do you use in the per-phase circuit?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">V<sub>φ</sub>=400/√3=231∠0° V</div>
+          <div class="flashcard-answer">NEVER use 400V directly in a per-phase circuit! V<sub>phase</sub>=V<sub>line</sub>/√3=231V for Y-loads. Using 400V gives current wrong by factor √3. The per-phase circuit always uses V<sub>AN</sub>, not V<sub>AB</sub>.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard fc-red" data-category="exam">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="flashcard-category badge-red">Exam Trap</div>
+          <div class="flashcard-q">P<sub>max</sub> formula: when do you use /4R vs /8R?</div>
+          <div class="flashcard-hint">tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-formula">/4R<sub>TH</sub> for V<sub>TH</sub>(rms) &nbsp;|&nbsp; /8R<sub>TH</sub> for V<sub>TH</sub>(peak)</div>
+          <div class="flashcard-answer">If V<sub>TH</sub> is given in rms: P<sub>max</sub>=|V<sub>TH</sub>|²/4R<sub>TH</sub>. If V<sub>TH</sub> is the peak amplitude: P<sub>max</sub>=|V<sub>TH</sub>|²/8R<sub>TH</sub>. Factor of 2 difference — always check problem statement. Most textbook examples use rms → /4R.</div>
+          <div class="flashcard-flip-hint">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.flashcard-grid -->
+</section>
+
+</main><!-- /.page -->
+<script src="script.js" defer></script>
+</body>
+</html>
